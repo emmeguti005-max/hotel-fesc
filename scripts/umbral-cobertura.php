@@ -60,6 +60,7 @@ if (isset($argv[3]) && is_file($argv[3]) && getenv('GITHUB_ACTIONS') === 'true')
 
 // Detalle por archivo (los menos cubiertos primero): sirve para el análisis de lo no cubierto (ítem C6).
 $archivos = [];
+$lineasSinCubrir = [];
 foreach (simplexml_load_file($archivo)->xpath('//file') as $f) {
     $m = $f->metrics;
     $total = (int) $m['statements'];
@@ -69,6 +70,16 @@ foreach (simplexml_load_file($archivo)->xpath('//file') as $f) {
     $ruta = (string) $f['name'];
     $ruta = ($pos = strpos($ruta, 'app/')) !== false ? substr($ruta, $pos) : basename($ruta);
     $archivos[$ruta] = [(int) $m['coveredstatements'], $total];
+
+    $sinCubrir = [];
+    foreach ($f->line as $l) {
+        if ((string) $l['type'] === 'stmt' && (int) $l['count'] === 0) {
+            $sinCubrir[] = (int) $l['num'];
+        }
+    }
+    if ($sinCubrir) {
+        $lineasSinCubrir[$ruta] = $sinCubrir;
+    }
 }
 uasort($archivos, fn ($a, $b) => $a[0] / $a[1] <=> $b[0] / $b[1]);
 
@@ -81,6 +92,16 @@ echo PHP_EOL.'Cobertura por archivo (menor a mayor):'.PHP_EOL.implode(PHP_EOL, $
 if (getenv('GITHUB_ACTIONS') === 'true') {
     $bajo = array_filter($detalle, fn ($linea) => (float) substr(strrchr($linea, '('), 1) < 100);
     echo '::notice title=Cobertura por archivo (bajo 100 %)::'.implode(' | ', array_slice($bajo, 0, 40)).PHP_EOL;
+}
+
+// Líneas exactas sin cubrir, para revisarlas una por una.
+$lista = [];
+foreach ($lineasSinCubrir as $ruta => $nums) {
+    $lista[] = $ruta.': '.implode(',', $nums);
+}
+echo PHP_EOL.'Líneas sin cubrir:'.PHP_EOL.implode(PHP_EOL, $lista).PHP_EOL;
+if ($lista && getenv('GITHUB_ACTIONS') === 'true') {
+    echo '::notice title=Líneas sin cubrir::'.implode(' | ', $lista).PHP_EOL;
 }
 
 exit($aprobado ? 0 : 1);
