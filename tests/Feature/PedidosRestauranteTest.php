@@ -34,7 +34,7 @@ class PedidosRestauranteTest extends TestCase
         $this->actingAs($this->mesero)->get(route('panel.pedidos.create', ['habitacion_id' => $habitacion->id]))
             ->assertOk()
             ->assertSee('Almuerzo ejecutivo')
-            ->assertSee('512')
+            ->assertViewHas('ocupadas', fn ($ocupadas) => $ocupadas->pluck('numero')->all() === ['512'])
             ->assertViewHas('habitacionElegida', $habitacion->id);
     }
 
