@@ -11,7 +11,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-01 Gestión de habitaciones: tablero, ficha, alta/edición/baja (admin) y cambios manuales de estado. */
+/** RF-02 Gestión de habitaciones: tablero, ficha, alta/edición/baja (admin) y cambios manuales de estado. */
 class HabitacionAdminTest extends TestCase
 {
     use CreaHotel, RefreshDatabase;

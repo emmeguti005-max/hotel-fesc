@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-05 Aseo: tablero por rol, creación y asignación de tareas, registro de productividad. */
+/** RF-07 Aseo: tablero por rol, creación y asignación de tareas, registro de productividad. */
 class AseoPanelTest extends TestCase
 {
     use CreaHotel, RefreshDatabase;

@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** RF-07 Menú del restaurante: alta, edición y disponibilidad de productos. */
+/** RF-08 Menú del restaurante: alta, edición y disponibilidad de productos. */
 class MenuRestauranteTest extends TestCase
 {
     use RefreshDatabase;

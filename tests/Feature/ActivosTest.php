@@ -10,7 +10,7 @@ use Tests\Concerns\CreaEstructura;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-10 Inventario de activos: registro, ubicación única, posición en el plano y hoja de vida. */
+/** RF-11 Inventario de activos: registro, ubicación única, posición en el plano y hoja de vida. */
 class ActivosTest extends TestCase
 {
     use CreaEstructura, CreaHotel, RefreshDatabase;

@@ -9,7 +9,7 @@ use Tests\Concerns\CreaEstructura;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-09 Mantenimiento: bandeja priorizada, filtros, SLA vencido, exportación CSV, seguimiento y cierre. */
+/** RF-10 Mantenimiento: bandeja priorizada, filtros, SLA vencido, exportación CSV, seguimiento y cierre. */
 class MantenimientoPanelTest extends TestCase
 {
     use CreaEstructura, CreaHotel, RefreshDatabase;

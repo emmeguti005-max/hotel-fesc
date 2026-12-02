@@ -7,7 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
-/** RF-11 Administración del personal y sus roles (solo administrador). */
+/** RF-12 Administración del personal y sus roles (solo administrador). */
 class PersonalTest extends TestCase
 {
     use RefreshDatabase;

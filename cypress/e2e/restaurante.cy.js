@@ -1,4 +1,4 @@
-// CP-45 (RF-06). Escenario de aceptación: un pedido de mostrador recorre la cocina
+// CP-45 (RF-08). Escenario de aceptación: un pedido de mostrador recorre la cocina
 // (recibido -> en preparación -> listo -> despachado -> entregado) y al entregarse
 // se emite su factura. Se ejecuta con: npm run suite
 import { LoginPage } from '../support/pages/LoginPage';
