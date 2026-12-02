@@ -122,7 +122,7 @@ jobs:
           if-no-files-found: warn
 
   e2e:
-    name: E2E (Cypress, reserva -> check-in -> check-out -> factura)
+    name: E2E (Cypress, 3 escenarios de aceptacion)
     needs: calidad
     runs-on: ubuntu-24.04
     timeout-minutes: 20
