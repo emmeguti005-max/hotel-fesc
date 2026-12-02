@@ -1,0 +1,4 @@
+Note: Using configuration file C:\Users\emmeg\Downloads\hotel-fesc\hotel-fesc\hotel-fesc\phpstan.neon.
+
+ [OK] No errors                                                                                                        
+
