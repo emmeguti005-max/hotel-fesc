@@ -42,4 +42,4 @@ Estado: **C** cumple · **P** parcial · **N** no cumple. Repositorio:
 
 **Conteo**: B 7 C / 0 P / 0 N · C 8 C / 0 P / 0 N · D 7 C / 0 P / 0 N.
 
-Diagrama de clases UML: [`docs/diagramas/uml-clases.png`](../diagramas/uml-clases.png).
+Diagrama de clases UML: [`docs/diagramas/uml-clases.png`](../diagramas/uml-clases.png). Informe técnico final: [`docs/Informe Tecnico Final - Hotel FESC.pdf`](../Informe%20Tecnico%20Final%20-%20Hotel%20FESC.pdf).
