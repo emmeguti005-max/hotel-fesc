@@ -86,4 +86,19 @@ class FacturaTest extends TestCase
 
         $this->assertNull($pedido->refresh()->factura_id);
     }
+
+    public function test_recepcion_ve_la_factura_interna_con_su_numero_y_total(): void
+    {
+        // Arrange
+        $recepcion = User::factory()->create(['rol' => 'recepcion']);
+        $factura = $this->crearFactura();
+
+        // Act
+        $respuesta = $this->actingAs($recepcion)->get(route('panel.facturas.show', $factura));
+
+        // Assert
+        $respuesta->assertOk()
+            ->assertViewHas('factura', fn (Factura $f) => $f->is($factura))
+            ->assertSee($factura->fresh()->numero);
+    }
 }
