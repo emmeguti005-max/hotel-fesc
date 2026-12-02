@@ -1,0 +1,20 @@
+  ⨯ estadia larga incluye la linea de descuento                                                                  0.33s  
+  ⨯ porcentaje de descuento segun las noches with data set " v1 limite inferior (1 noche)"                       0.02s  
+  ⨯ porcentaje de descuento segun las noches with data set " v1 representante (3 noches)"                        0.01s  
+  ⨯ porcentaje de descuento segun las noches with data set " v1 limite superior (6 noches)"                      0.01s  
+  ⨯ porcentaje de descuento segun las noches with data set " v2 limite inferior (7 noches)"                      0.01s  
+  ⨯ porcentaje de descuento segun las noches with data set " v2 representante (10 noches)"                       0.01s  
+  ⨯ porcentaje de descuento segun las noches with data set " v2 limite superior (13 noches)"                     0.01s  
+  ⨯ porcentaje de descuento segun las noches with data set " v3 limite inferior (14 noches)"                     0.01s  
+  ⨯ porcentaje de descuento segun las noches with data set " v3 representante (30 noches)"                       0.02s  
+  ⨯ rechaza estadias de menos de una noche with data set " i1 limite (0 noches)"                                 0.01s  
+  ⨯ rechaza estadias de menos de una noche with data set " i1 representante (-5 noches)"                         0.02s  
+  ⨯ el valor del descuento es el porcentaje sobre el hospedaje                                                   0.02s  
+  ⨯ sin descuento el valor es cero                                                                               0.01s  
+  ⨯ sin tramos configurados no hay descuento                                                                     0.01s  
+   FAILED  Tests\Unit\FacturadorTotalesTest > estadia larga incluye la linea de descuento                               
+  Failed asserting that 1050000.0 matches expected 945000.
+   FAILED  Tests\Unit\TarifaDescuentoTest > porcentaje de descuento segun las noches with data set " v1 limit…  Error   
+  Class "App\Support\Tarifa" not found
+   FAILED  Tests\Unit\TarifaDescuentoTest > porcentaje de descuento segun las noches with data set " v1 repre…  Error   
+  Class "App\Support\Tarifa" not found

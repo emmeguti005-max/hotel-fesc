@@ -99,4 +99,21 @@ class FacturadorTotalesTest extends TestCase
 
         $this->assertEquals(300000, (float) $factura->subtotal);
     }
+
+    /** CE-01: una estadía de 7 noches lleva una línea de descuento del 10 % antes del IVA. */
+    public function test_estadia_larga_incluye_la_linea_de_descuento(): void
+    {
+        // Arrange: 7 noches x 150.000 = 1.050.000; descuento 10 % = 105.000
+        config(['hotel.descuentos_estadia' => [14 => 15, 7 => 10]]);
+        $this->reserva->update(['fecha_entrada' => today()->subDays(7), 'fecha_salida' => today()]);
+
+        // Act
+        $factura = (new Facturador)->facturarEstadia($this->reserva->fresh(), 'tarjeta');
+
+        // Assert: subtotal 945.000, IVA 179.550, total 1.124.550
+        $this->assertEquals(945000, (float) $factura->subtotal);
+        $this->assertEquals(179550, (float) $factura->iva);
+        $this->assertEquals(1124550, (float) $factura->total);
+        $this->assertTrue($factura->items->contains(fn ($i) => str_contains($i->concepto, 'Descuento') && (float) $i->subtotal === -105000.0));
+    }
 }
