@@ -32,6 +32,6 @@ class EvidenciaController extends Controller
         Auditoria::registrar('eliminar_evidencia', 'evidencias', $evidencia->id, "Solicitud #{$solicitud->id}");
         $evidencia->delete();
 
-        return redirect()->route('panel.show', $solicitud)->with('status', 'Foto eliminada.');
+        return redirect()->route('panel.mantenimiento.show', $solicitud)->with('status', 'Foto eliminada.');
     }
 }
