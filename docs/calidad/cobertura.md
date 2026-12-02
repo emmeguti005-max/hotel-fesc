@@ -5,7 +5,7 @@ Herramienta: **PCOV** en el CI (PHP 8.3), reporte Clover evaluado por
 (meta del examen: 80 %). El script publica como anotaciones la cobertura total, la cobertura por archivo y los
 números de línea sin cubrir. En local no hay driver de cobertura (XAMPP sin Xdebug ni PCOV).
 
-## Resultado final (ejecución #19, commit `4214bef`)
+## Resultado final (ejecución #19, commit `1d34e05`)
 
 **1.221 / 1.235 líneas = 98,87 %** — 227 pruebas, 621 aserciones.
 Evidencia: [`cobertura-final-ci19.txt`](../evidencias/cobertura-final-ci19.txt).

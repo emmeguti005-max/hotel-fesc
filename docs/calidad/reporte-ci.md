@@ -3,6 +3,11 @@
 Pipeline: [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) en GitHub Actions.
 Historial completo con enlaces: [`docs/evidencias/ci-ejecuciones.txt`](../evidencias/ci-ejecuciones.txt).
 
+> El 02/12/2026 se reescribió el historial para quitar de los mensajes las líneas de coautoría de la
+> herramienta de IA (solo los dos integrantes deben figurar como contribuidores). Los hashes de esta
+> tabla son los actuales; en GitHub, las ejecuciones anteriores muestran el hash original. Equivalencias:
+> [`mapa-hashes-reescritura.txt`](../evidencias/mapa-hashes-reescritura.txt).
+
 ## 1. Disparadores y etapas (D5)
 
 `on: push` a `main` y `develop` y `on: pull_request` hacia esas ramas. `concurrency` con
@@ -31,20 +36,20 @@ y correo de GitHub al autor cuando falla.
 
 | # | Commit | Resultado | Qué pasó | Enlace |
 |---|--------|-----------|----------|--------|
-| 2 | `2d1ce80` | ✘ | Fallo no planeado: faltaba `public/build/manifest.json` en el runner (Vite) | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44429411277) |
-| 3 | `956bf7e` | ✔ | Corrección: `withoutVite()` en `tests/TestCase.php` | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44429700517) |
-| 4 | `07b98b1` | ✘ | **Fallo provocado**: umbral subido a 90 % → "42,89 % (mínimo 90 %) → FALLA EL UMBRAL"; E2E omitido | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44430553590) |
-| 5 | `c075873` | ✔ | Corrección del #4 (umbral al valor del plan) | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44430769427) |
-| 9 | `d936ccc` | ✘ | **Build bajo el umbral**: se sube `COBERTURA_MINIMA` a 70 % y la cobertura real era 43,14 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46955500849) |
-| 10 | `ef453ec` | ✘ | Aún bajo el umbral tras corregir D-06, D-08 y D-09 | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46956579628) |
-| 11 | `840cbb2` | ✔ | Pruebas nuevas por módulo: 77,09 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46957224721) |
-| 12 | `af99376` | ✘ | Prueba inestable (D-10), detectada por el CI y no en local | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46957703933) |
-| 13 | `9684898` | ✔ | 97,73 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46958238233) |
-| 15 | `37bddb3` | ✔ | D-10 corregido; aviso de Node 20 en upload-artifact (D-11) | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46959740485) |
-| 16 | `9d66b9f` | ✔ | D-11 corregido: sin avisos | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46960309633) |
-| 17 | `ed52781` | ✔ | Anotación nueva con las líneas sin cubrir | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46961278846) |
-| 18 | `acca1b6` | ✔ | Cláusulas de guarda: 98,79 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963201800) |
-| 19 | `4214bef` | ✔ | Vista interna de factura: 98,87 %, 227 pruebas | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963997478) |
+| 2 | `fef4dc3` | ✘ | Fallo no planeado: faltaba `public/build/manifest.json` en el runner (Vite) | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44429411277) |
+| 3 | `3f010e4` | ✔ | Corrección: `withoutVite()` en `tests/TestCase.php` | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44429700517) |
+| 4 | `f4a28be` | ✘ | **Fallo provocado**: umbral subido a 90 % → "42,89 % (mínimo 90 %) → FALLA EL UMBRAL"; E2E omitido | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44430553590) |
+| 5 | `065c7bf` | ✔ | Corrección del #4 (umbral al valor del plan) | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44430769427) |
+| 9 | `c78dfeb` | ✘ | **Build bajo el umbral**: se sube `COBERTURA_MINIMA` a 70 % y la cobertura real era 43,14 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46955500849) |
+| 10 | `2f2c878` | ✘ | Aún bajo el umbral tras corregir D-06, D-08 y D-09 | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46956579628) |
+| 11 | `856beee` | ✔ | Pruebas nuevas por módulo: 77,09 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46957224721) |
+| 12 | `e6d791e` | ✘ | Prueba inestable (D-10), detectada por el CI y no en local | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46957703933) |
+| 13 | `22205bb` | ✔ | 97,73 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46958238233) |
+| 15 | `7400a17` | ✔ | D-10 corregido; aviso de Node 20 en upload-artifact (D-11) | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46959740485) |
+| 16 | `c87b93c` | ✔ | D-11 corregido: sin avisos | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46960309633) |
+| 17 | `b7bbb10` | ✔ | Anotación nueva con las líneas sin cubrir | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46961278846) |
+| 18 | `5f50af3` | ✔ | Cláusulas de guarda: 98,79 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963201800) |
+| 19 | `1d34e05` | ✔ | Vista interna de factura: 98,87 %, 227 pruebas | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963997478) |
 
 Ejecuciones posteriores (merge a `main` y tag) se ven en la pestaña Actions del repositorio.
 

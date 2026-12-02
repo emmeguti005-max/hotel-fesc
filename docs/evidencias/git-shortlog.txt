@@ -1,11 +1,11 @@
 git shortlog -sn --all  (2026-12-02)
-    48	Emmely
-    31	fabiancs1
+    54	Emmely
+    32	fabiancs1
      1	emmeguti005-max
 
-Sin merges (git shortlog -sn --all --no-merges):
-    31	fabiancs1
-    26	Emmely
+Sin merges:
+    32	fabiancs1
+    29	Emmely
      1	emmeguti005-max
 
 Autores: 'Emmely' = Emmely Lorena Gutierrez; 'fabiancs1' = Fabian Eduardo Rodriguez; 'emmeguti005-max' = commit inicial creado desde la web de GitHub.
@@ -18,6 +18,7 @@ Ramas:
   feature/ci-nombre-e2e
   feature/ci-retroalimentacion
   feature/e2e-restaurante
+  feature/prueba-factura-interna
   feature/pruebas-activos-estructura
   feature/pruebas-caja-blanca
   feature/pruebas-clausulas-guarda
@@ -32,22 +33,5 @@ Ramas:
   fix/d11-acciones-node24
   main
   pruebas-automatizacion-unidad-3
-  origin/develop
-  origin/feature/calidad-estatica
-  origin/feature/ci-lineas-sin-cubrir
-  origin/feature/ci-retroalimentacion
-  origin/feature/e2e-restaurante
-  origin/feature/pruebas-activos-estructura
-  origin/feature/pruebas-caja-blanca
-  origin/feature/pruebas-integracion-dobles
-  origin/feature/pruebas-panel-recepcion
-  origin/feature/pruebas-restaurante-portal
-  origin/feature/tdd-descuento-estadia
-  origin/feature/tdd-pedido-qr
-  origin/fix/d08-zona-horaria
-  origin/fix/d09-ruta-evidencia
-  origin/fix/d10-prueba-inestable
-  origin/fix/d11-acciones-node24
-  origin/main
 
-Total de commits: 80 | sin merges: 58
+Total de commits: 87 | sin merges: 62

@@ -8,10 +8,10 @@ Estado: **C** cumple · **P** parcial · **N** no cumple. Repositorio:
 | Ítem | Estado | Evidencia |
 |------|--------|-----------|
 | B1 Estándar y analizadores | C | [`pint.json`](../../pint.json) (PSR-12), [`phpstan.neon`](../../phpstan.neon) (nivel 5), [`.gitleaks.toml`](../../.gitleaks.toml); reportes [`pint.txt`](../evidencias/pint.txt) y [`phpstan.txt`](../evidencias/phpstan.txt): 0 errores |
-| B2 Legibilidad y complejidad ≤ 10 | C | [`complejidad-lizard-antes.txt`](../evidencias/complejidad-lizard-antes.txt) (1 función con CCN 11) → refactor M-01 `e9efec9` → [`complejidad-lizard-despues.txt`](../evidencias/complejidad-lizard-despues.txt) (0 advertencias, máx. 7) |
+| B2 Legibilidad y complejidad ≤ 10 | C | [`complejidad-lizard-antes.txt`](../evidencias/complejidad-lizard-antes.txt) (1 función con CCN 11) → refactor M-01 `2f2c2aa` → [`complejidad-lizard-despues.txt`](../evidencias/complejidad-lizard-despues.txt) (0 advertencias, máx. 7) |
 | B3 SOLID | C | [solid.md](solid.md) (S, O y D con fragmentos; L e I explicados) |
 | B4 Codificación defensiva | C | [entradas-validadas.md](entradas-validadas.md), [`escaneo-secretos-local.txt`](../evidencias/escaneo-secretos-local.txt), job gitleaks del CI |
-| B5 TDD en ≥ 2 funcionalidades | C | TDD-1 pedido por QR (D-06): `0029798` → `1e7c65c` → `2ea5175` ([salida roja](../evidencias/tdd-1-pedido-qr-rojo.txt)); TDD-2 descuento (CE-01): `3bc2227` → `c0fc7b5` → `e53e20c` ([salida roja](../evidencias/tdd-2-descuento-rojo.txt)) |
+| B5 TDD en ≥ 2 funcionalidades | C | TDD-1 pedido por QR (D-06): `cafe1ac` → `86f4e9b` → `438abc7` ([salida roja](../evidencias/tdd-1-pedido-qr-rojo.txt)); TDD-2 descuento (CE-01): `5988384` → `9a894eb` → `7da1a3e` ([salida roja](../evidencias/tdd-2-descuento-rojo.txt)) |
 | B6 Control de versiones | C | [`git-log-graph.txt`](../evidencias/git-log-graph.txt), [`git-shortlog.txt`](../evidencias/git-shortlog.txt), [CONTRIBUTING.md](../../CONTRIBUTING.md) |
 | B7 Mantenimiento | C | [registro-defectos.md](registro-defectos.md): 7 fallos clasificados (3 correctivos, 2 adaptativos, 1 perfectivo, 1 preventivo) + CE-01 evolutivo |
 
