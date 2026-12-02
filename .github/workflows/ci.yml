@@ -97,12 +97,17 @@ jobs:
           python3 -m lizard app -l php --CCN "$CCN_MAXIMO" --warnings_only
 
       - name: Pruebas PHPUnit con cobertura
+        id: phpunit
         run: >
           vendor/bin/phpunit
           --coverage-clover build/coverage/clover.xml
           --coverage-html build/coverage/html
           --coverage-text=build/coverage/resumen.txt
           --log-junit build/junit.xml
+
+      - name: Publicar las pruebas fallidas como anotaciones
+        if: failure() && steps.phpunit.outcome == 'failure'
+        run: php scripts/fallos-junit.php build/junit.xml
 
       - name: Umbral de cobertura (quality gate)
         run: php scripts/umbral-cobertura.php build/coverage/clover.xml "$COBERTURA_MINIMA" build/junit.xml
