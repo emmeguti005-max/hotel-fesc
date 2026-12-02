@@ -12,7 +12,7 @@ use Tests\Concerns\CreaEstructura;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-08 Portal del huésped por QR: menú, pedir aseo, reportar daños y seguimiento público. */
+/** RF-09 Portal del huésped por QR: menú, pedir aseo, reportar daños y seguimiento público. */
 class PortalHuespedTest extends TestCase
 {
     use CreaEstructura, CreaHotel, RefreshDatabase;

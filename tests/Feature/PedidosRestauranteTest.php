@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-06 Pedidos del restaurante: toma, tablero de cocina, avance por estados, despacho y cierre. */
+/** RF-08 Pedidos del restaurante: toma, tablero de cocina, avance por estados, despacho y cierre. */
 class PedidosRestauranteTest extends TestCase
 {
     use CreaHotel, RefreshDatabase;

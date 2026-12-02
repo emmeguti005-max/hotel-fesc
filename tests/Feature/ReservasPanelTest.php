@@ -11,7 +11,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-02/RF-03/RF-04 Reservas, huéspedes y facturas desde el panel de recepción. */
+/** RF-03 Reservas y huéspedes, RF-05 estimado/check-out y RF-06 facturas, desde el panel de recepción. */
 class ReservasPanelTest extends TestCase
 {
     use CreaHotel, RefreshDatabase;

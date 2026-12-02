@@ -14,7 +14,7 @@ use Tests\Concerns\CreaEstructura;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-13 Estructura física del hotel: torres > pisos > áreas > ubicaciones (solo administrador). */
+/** RF-11 Estructura física del hotel: torres > pisos > áreas > ubicaciones (solo administrador). */
 class EstructuraHotelTest extends TestCase
 {
     use CreaEstructura, CreaHotel, RefreshDatabase;

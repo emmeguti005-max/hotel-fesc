@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
 
-/** RF-12 Tablero gerencial, plano de pisos y bitácora de auditoría. */
+/** RF-12 Tablero gerencial y bitácora de auditoría; RF-11 plano de pisos. */
 class TableroYPlanoTest extends TestCase
 {
     use CreaHotel, RefreshDatabase;
