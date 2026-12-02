@@ -58,4 +58,29 @@ if (isset($argv[3]) && is_file($argv[3]) && getenv('GITHUB_ACTIONS') === 'true')
     );
 }
 
+// Detalle por archivo (los menos cubiertos primero): sirve para el análisis de lo no cubierto (ítem C6).
+$archivos = [];
+foreach (simplexml_load_file($archivo)->xpath('//file') as $f) {
+    $m = $f->metrics;
+    $total = (int) $m['statements'];
+    if ($total === 0) {
+        continue;
+    }
+    $ruta = (string) $f['name'];
+    $ruta = ($pos = strpos($ruta, 'app/')) !== false ? substr($ruta, $pos) : basename($ruta);
+    $archivos[$ruta] = [(int) $m['coveredstatements'], $total];
+}
+uasort($archivos, fn ($a, $b) => $a[0] / $a[1] <=> $b[0] / $b[1]);
+
+$detalle = [];
+foreach ($archivos as $ruta => [$c, $t]) {
+    $detalle[] = sprintf('%s %d/%d (%.1f %%)', $ruta, $c, $t, $c / $t * 100);
+}
+echo PHP_EOL.'Cobertura por archivo (menor a mayor):'.PHP_EOL.implode(PHP_EOL, $detalle).PHP_EOL;
+
+if (getenv('GITHUB_ACTIONS') === 'true') {
+    $bajo = array_filter($detalle, fn ($linea) => (float) substr(strrchr($linea, '('), 1) < 100);
+    echo '::notice title=Cobertura por archivo (bajo 100 %)::'.implode(' | ', array_slice($bajo, 0, 40)).PHP_EOL;
+}
+
 exit($aprobado ? 0 : 1);

@@ -7,6 +7,7 @@ use App\Models\Habitacion;
 use App\Models\Pedido;
 use App\Models\Producto;
 use DomainException;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 /** Pedidos del restaurante: creación, avance por la cocina, despacho y entrega. */
@@ -15,6 +16,10 @@ class Cocina
     public function __construct(private Facturador $facturador) {}
 
     /**
+     * Crea el pedido con sus ítems y calcula el total.
+     * Se dividió en pasos (reserva a cargar, productos, ítems) para mantener cada
+     * función con complejidad ciclomática <= 10 (antes CCN 11, reporte de Lizard).
+     *
      * @param  array<string, mixed>  $datos  origen, habitacion_id, mesa, cliente_nombre, forma_pago, notas
      * @param  array<int|string, int>  $cantidades  producto_id => cantidad
      */
@@ -27,28 +32,13 @@ class Cocina
         }
 
         return DB::transaction(function () use ($datos, $cantidades, $usuarioId) {
-            $reservaId = null;
-
-            if ($datos['origen'] === 'habitacion') {
-                $habitacion = Habitacion::with('reservaActual')->findOrFail($datos['habitacion_id']);
-                $reservaId = $habitacion->reservaActual?->id;
-
-                if ($datos['forma_pago'] === 'cargo_habitacion' && ! $reservaId) {
-                    throw new DomainException("La habitación {$habitacion->numero} no tiene un huésped hospedado: no se puede cargar a la habitación.");
-                }
-            } elseif ($datos['forma_pago'] === 'cargo_habitacion') {
-                throw new DomainException('El cargo a la habitación sólo aplica a pedidos de servicio a la habitación.');
-            }
-
-            $productos = Producto::whereIn('id', array_keys($cantidades))->where('disponible', true)->get()->keyBy('id');
-
-            if ($productos->count() !== count($cantidades)) {
-                throw new DomainException('Algún producto del pedido ya no está disponible.');
-            }
+            $reservaId = $this->reservaACargar($datos);
+            $productos = $this->productosDisponibles($cantidades);
+            $esHabitacion = $datos['origen'] === 'habitacion';
 
             $pedido = Pedido::create([
                 'origen' => $datos['origen'],
-                'habitacion_id' => $datos['origen'] === 'habitacion' ? $datos['habitacion_id'] : null,
+                'habitacion_id' => $esHabitacion ? $datos['habitacion_id'] : null,
                 'reserva_id' => $reservaId,
                 'mesa' => $datos['origen'] === 'mesa' ? ($datos['mesa'] ?? null) : null,
                 'cliente_nombre' => $datos['cliente_nombre'] ?? null,
@@ -58,26 +48,81 @@ class Cocina
                 'tomado_por' => $usuarioId,
             ]);
 
-            $total = 0;
-            foreach ($cantidades as $productoId => $cantidad) {
-                $producto = $productos[$productoId];
-                $subtotal = $cantidad * (float) $producto->precio;
-                $total += $subtotal;
-
-                $pedido->items()->create([
-                    'producto_id' => $producto->id,
-                    'descripcion' => $producto->nombre,
-                    'cantidad' => $cantidad,
-                    'precio_unitario' => $producto->precio,
-                    'subtotal' => $subtotal,
-                ]);
-            }
-
-            $pedido->update(['total' => $total]);
+            $pedido->update(['total' => $this->agregarItems($pedido, $productos, $cantidades)]);
             Auditoria::registrar('crear_pedido', 'pedidos', $pedido->id, $pedido->codigo.' · '.$pedido->destino());
 
             return $pedido;
         });
+    }
+
+    /**
+     * Reserva en curso a la que se asocia el pedido (solo servicio a la habitación).
+     * El cargo a la habitación exige un huésped hospedado.
+     *
+     * @param  array<string, mixed>  $datos
+     */
+    private function reservaACargar(array $datos): ?int
+    {
+        $cargoHabitacion = $datos['forma_pago'] === 'cargo_habitacion';
+
+        if ($datos['origen'] !== 'habitacion') {
+            if ($cargoHabitacion) {
+                throw new DomainException('El cargo a la habitación sólo aplica a pedidos de servicio a la habitación.');
+            }
+
+            return null;
+        }
+
+        $habitacion = Habitacion::with('reservaActual')->findOrFail($datos['habitacion_id']);
+        $reservaId = $habitacion->reservaActual?->id;
+
+        if ($cargoHabitacion && ! $reservaId) {
+            throw new DomainException("La habitación {$habitacion->numero} no tiene un huésped hospedado: no se puede cargar a la habitación.");
+        }
+
+        return $reservaId;
+    }
+
+    /**
+     * @param  array<int|string, int>  $cantidades
+     * @return Collection<int, Producto>
+     */
+    private function productosDisponibles(array $cantidades): Collection
+    {
+        $productos = Producto::whereIn('id', array_keys($cantidades))->where('disponible', true)->get()->keyBy('id');
+
+        if ($productos->count() !== count($cantidades)) {
+            throw new DomainException('Algún producto del pedido ya no está disponible.');
+        }
+
+        return $productos;
+    }
+
+    /**
+     * Crea un ítem por producto con el precio vigente y devuelve el total del pedido.
+     *
+     * @param  Collection<int, Producto>  $productos
+     * @param  array<int|string, int>  $cantidades
+     */
+    private function agregarItems(Pedido $pedido, Collection $productos, array $cantidades): float
+    {
+        $total = 0.0;
+
+        foreach ($cantidades as $productoId => $cantidad) {
+            $producto = $productos[$productoId];
+            $subtotal = $cantidad * (float) $producto->precio;
+            $total += $subtotal;
+
+            $pedido->items()->create([
+                'producto_id' => $producto->id,
+                'descripcion' => $producto->nombre,
+                'cantidad' => $cantidad,
+                'precio_unitario' => $producto->precio,
+                'subtotal' => $subtotal,
+            ]);
+        }
+
+        return $total;
     }
 
     /**

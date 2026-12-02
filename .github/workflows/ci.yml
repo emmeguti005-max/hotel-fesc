@@ -19,12 +19,33 @@ permissions:
   contents: read
 
 env:
-  # Umbral de calidad: cobertura mínima de líneas (CS-3 del Plan de Pruebas: >= 40 %;
-  # medida en CI el 18/11/2026: 42,89 %). Se sube por sprint con la
-  # variable de repositorio COBERTURA_MINIMA (Settings > Secrets and variables > Actions > Variables).
-  COBERTURA_MINIMA: ${{ vars.COBERTURA_MINIMA || '40' }}
+  # Umbral de calidad: cobertura mínima de líneas. Examen final (ítem C6): >= 70 %, meta 80 %.
+  # Historial: 40 % en la Unidad 3 (cobertura medida 42,89 % el 18/11/2026).
+  # Se puede ajustar con la variable de repositorio COBERTURA_MINIMA.
+  COBERTURA_MINIMA: ${{ vars.COBERTURA_MINIMA || '70' }}
+  # Complejidad ciclomática máxima por función (ítem B2).
+  CCN_MAXIMO: '10'
 
 jobs:
+  secretos:
+    name: Escaneo de secretos (gitleaks, todo el historial)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Descargar el código con todo el historial
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks detect
+        env:
+          GITLEAKS_VERSION: '8.21.2'
+        run: |
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar xz gitleaks
+          ./gitleaks version
+          ./gitleaks detect --source . --config .gitleaks.toml --redact --verbose --exit-code 1
+
   calidad:
     name: Calidad (estilo, PHPStan, PHPUnit y cobertura)
     runs-on: ubuntu-24.04
@@ -69,6 +90,11 @@ jobs:
 
       - name: Análisis estático (PHPStan / Larastan nivel 5)
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=github
+
+      - name: Complejidad ciclomática (Lizard, CCN <= 10 por función)
+        run: |
+          python3 -m pip install --quiet --user lizard
+          python3 -m lizard app -l php --CCN "$CCN_MAXIMO" --warnings_only
 
       - name: Pruebas PHPUnit con cobertura
         run: >
