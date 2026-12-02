@@ -14,6 +14,12 @@ return [
     // Porcentaje de IVA aplicado sobre el subtotal de cada factura.
     'iva' => (float) env('HOTEL_IVA', 19),
 
+    // Descuento por estadía larga (CE-01): noches mínimas => porcentaje sobre el hospedaje.
+    'descuentos_estadia' => [
+        14 => 15,
+        7 => 10,
+    ],
+
     // Hora estándar de salida, se muestra en la reserva.
     'hora_checkout' => env('HOTEL_HORA_CHECKOUT', '12:00'),
 ];

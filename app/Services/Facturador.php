@@ -8,6 +8,7 @@ use App\Models\Pedido;
 use App\Models\Reserva;
 use App\Support\Dinero;
 use App\Support\Etiquetas;
+use App\Support\Tarifa;
 use Illuminate\Support\Facades\DB;
 
 class Facturador
@@ -33,6 +34,15 @@ class Facturador
                 'cantidad' => $reserva->noches(),
                 'precio_unitario' => (float) $reserva->tarifa_noche,
             ]];
+
+            $porcentaje = Tarifa::porcentajeDescuento($reserva->noches());
+            if ($porcentaje > 0) {
+                $items[] = [
+                    'concepto' => "Descuento por estadía larga ({$porcentaje} %)",
+                    'cantidad' => 1,
+                    'precio_unitario' => -Tarifa::descuento($reserva->noches(), (float) $reserva->tarifa_noche),
+                ];
+            }
 
             foreach ($consumos as $pedido) {
                 foreach ($pedido->items as $item) {
