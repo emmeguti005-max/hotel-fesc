@@ -93,4 +93,25 @@ class PanelSolicitudTest extends TestCase
         $response->assertSessionHasErrors('foto');
         $this->assertSame(0, $solicitud->evidencias()->count());
     }
+
+    /** D-09: al borrar una evidencia se redirigía a la ruta inexistente panel.show (error 500). */
+    public function test_un_tecnico_puede_eliminar_una_foto_de_evidencia(): void
+    {
+        // Arrange
+        Storage::fake('public');
+        $tecnico = User::factory()->rol('mantenimiento')->create();
+        $solicitud = $this->crearSolicitudPendiente();
+        $evidencia = $solicitud->evidencias()->create([
+            'ruta_archivo' => UploadedFile::fake()->image('falla.jpg')->store('evidencias', 'public'),
+            'subido_por' => $tecnico->id,
+        ]);
+
+        // Act
+        $response = $this->actingAs($tecnico)->delete(route('panel.evidencias.destroy', $evidencia));
+
+        // Assert
+        $response->assertRedirect(route('panel.mantenimiento.show', $solicitud));
+        $this->assertSame(0, $solicitud->evidencias()->count());
+        Storage::disk('public')->assertMissing($evidencia->ruta_archivo);
+    }
 }
