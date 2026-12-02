@@ -77,9 +77,10 @@ class ReservaController extends Controller
         $reserva->load(['huesped', 'habitacion.piso.torre', 'creadaPor', 'pedidos.items', 'factura']);
 
         $consumos = $reserva->consumosPendientes()->get();
-        $subtotal = $reserva->totalHospedaje() + $consumos->sum('total');
+        $descuento = $reserva->descuentoHospedaje();
+        $subtotal = $reserva->totalHospedaje() - $descuento + $consumos->sum('total');
         $iva = Dinero::iva($subtotal);
-        $estimado = ['subtotal' => $subtotal, 'iva' => $iva, 'total' => $subtotal + $iva, 'consumos' => $consumos->sum('total')];
+        $estimado = ['subtotal' => $subtotal, 'iva' => $iva, 'total' => $subtotal + $iva, 'consumos' => $consumos->sum('total'), 'descuento' => $descuento];
 
         return view('reservas.show', compact('reserva', 'estimado'));
     }
