@@ -68,6 +68,20 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "estilo": [
+            "vendor/bin/pint --test"
+        ],
+        "analisis": [
+            "vendor/bin/phpstan analyse --no-progress --memory-limit=1G"
+        ],
+        "complejidad": [
+            "python -m lizard app -l php --CCN 10 --warnings_only"
+        ],
+        "calidad": [
+            "@estilo",
+            "@analisis",
+            "@complejidad"
         ]
     },
     "extra": {
