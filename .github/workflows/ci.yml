@@ -114,7 +114,7 @@ jobs:
 
       - name: Publicar el reporte como artefacto
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: reporte-pruebas-${{ github.run_number }}
           path: build/
@@ -179,7 +179,7 @@ jobs:
 
       - name: Capturas de Cypress si falla
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: cypress-capturas-${{ github.run_number }}
           path: cypress/screenshots
