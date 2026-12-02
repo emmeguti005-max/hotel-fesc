@@ -51,7 +51,9 @@ class HabitacionAdminTest extends TestCase
             'estado' => 'disponible', 'tipo' => 'doble', 'torre_id' => $libre->piso->torre_id,
         ]));
 
-        $respuesta->assertOk()->assertSee('101')->assertDontSee('999');
+        // D-10: no usar assertDontSee('999'): la página trae tokens aleatorios (CSRF, QR) que
+        // a veces contienen esos dígitos y la prueba fallaba de forma intermitente en CI.
+        $respuesta->assertOk()->assertViewHas('grupos', fn ($grupos) => $grupos->flatten()->pluck('numero')->all() === ['101']);
     }
 
     public function test_la_ficha_muestra_el_huesped_hospedado(): void
