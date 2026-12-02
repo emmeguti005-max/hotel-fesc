@@ -8,14 +8,13 @@ use App\Models\Pedido;
 use App\Models\Reserva;
 use App\Support\Dinero;
 use App\Support\Etiquetas;
-use App\Support\Tarifa;
 use Illuminate\Support\Facades\DB;
 
 class Facturador
 {
     /**
-     * Factura de la estadía: noches de hospedaje + todos los consumos del restaurante
-     * cargados a la habitación que todavía no se habían facturado.
+     * Factura de la estadía: noches de hospedaje, descuento por estadía larga (si aplica)
+     * y todos los consumos del restaurante cargados a la habitación que todavía no se habían facturado.
      */
     public function facturarEstadia(Reserva $reserva, string $formaPago, ?int $usuarioId = null): Factura
     {
@@ -35,12 +34,11 @@ class Facturador
                 'precio_unitario' => (float) $reserva->tarifa_noche,
             ]];
 
-            $porcentaje = Tarifa::porcentajeDescuento($reserva->noches());
-            if ($porcentaje > 0) {
+            if ($reserva->porcentajeDescuento() > 0) {
                 $items[] = [
-                    'concepto' => "Descuento por estadía larga ({$porcentaje} %)",
+                    'concepto' => "Descuento por estadía larga ({$reserva->porcentajeDescuento()} %)",
                     'cantidad' => 1,
-                    'precio_unitario' => -Tarifa::descuento($reserva->noches(), (float) $reserva->tarifa_noche),
+                    'precio_unitario' => -$reserva->descuentoHospedaje(),
                 ];
             }
 

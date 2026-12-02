@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Tarifa;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -71,6 +72,18 @@ class Reserva extends Model
     public function totalHospedaje(): float
     {
         return $this->noches() * (float) $this->tarifa_noche;
+    }
+
+    /** Porcentaje de descuento por estadía larga que le corresponde a esta reserva (CE-01). */
+    public function porcentajeDescuento(): int
+    {
+        return Tarifa::porcentajeDescuento($this->noches());
+    }
+
+    /** Valor del descuento por estadía larga, en pesos (0 si no aplica). */
+    public function descuentoHospedaje(): float
+    {
+        return Tarifa::descuento($this->noches(), (float) $this->tarifa_noche);
     }
 
     /** Pedidos del restaurante entregados y cargados a esta estadía que aún no se facturaron. */

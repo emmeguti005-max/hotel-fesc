@@ -110,6 +110,9 @@
                     @else
                         <dl class="space-y-1">
                             <div class="flex justify-between"><dt>Hospedaje ({{ $reserva->noches() }} noches)</dt><dd>{{ Dinero::cop($reserva->totalHospedaje()) }}</dd></div>
+                            @if ($estimado['descuento'] > 0)
+                                <div class="flex justify-between"><dt>Descuento estadía larga ({{ $reserva->porcentajeDescuento() }} %)</dt><dd>- {{ Dinero::cop($estimado['descuento']) }}</dd></div>
+                            @endif
                             <div class="flex justify-between"><dt>Consumos entregados</dt><dd>{{ Dinero::cop($estimado['consumos']) }}</dd></div>
                             <div class="flex justify-between"><dt>IVA {{ config('hotel.iva') }}%</dt><dd>{{ Dinero::cop($estimado['iva']) }}</dd></div>
                             <div class="flex justify-between border-t-2 border-black pt-2 mt-2 text-base font-extrabold"><dt>Total estimado</dt><dd>{{ Dinero::cop($estimado['total']) }}</dd></div>
