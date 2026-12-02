@@ -33,7 +33,7 @@ public function checkout(Reserva $reserva, Request $request): RedirectResponse
 }
 ```
 
-El refactor M-01 (`e9efec9`) reforzó el principio dentro de `Cocina::crearPedido`: se separaron
+El refactor M-01 (`2f2c2aa`) reforzó el principio dentro de `Cocina::crearPedido`: se separaron
 `reservaACargar()`, `productosDisponibles()` y `agregarItems()` (CCN 11 → 5).
 
 ## O — Abierto/cerrado

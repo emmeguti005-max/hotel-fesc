@@ -1,0 +1,92 @@
+Reescritura del historial - 2026-12-02
+Se quitaron de los mensajes de commit las lineas 'Co-Authored-By' de la herramienta de IA,
+para que el repositorio muestre solo a los dos integrantes como contribuidores.
+Autores, fechas y contenido de los commits no cambiaron; solo sus identificadores.
+Las ejecuciones del CI anteriores a esta fecha muestran el hash ORIGINAL (columna izquierda).
+
+hash original -> hash actual   mensaje
+0029798 -> cafe1ac   test(portal): el huesped pide desde el QR sin login y queda auditado (rojo)
+06d00c9 -> 3e2ce2e   test(habitaciones): CRUD del admin, validaciones y cambios manuales de estado
+07b98b1 -> f4a28be   Probar el umbral de cobertura: minimo en 90 % (build fallido a proposito)
+1beb7c6 -> 0325cfd   test(e2e): escenario de aceptacion del restaurante con Cypress (CP-45)
+1e7c65c -> 86f4e9b   fix(auditoria): permitir usuario_id nulo para acciones del portal QR (verde)
+26d2825 -> f27f0ff   Merge branch 'feature/pruebas-caja-blanca' into develop
+2b88980 -> d8005b5   Merge branch 'feature/tdd-descuento-estadia' into develop
+2d1ce80 -> fef4dc3   CI: disparadores main/develop/PR, caché, cobertura con umbral, artefacto, E2E e insignia
+2e2ac91 -> 816211c   Merge branch 'fix/d10-prueba-inestable' into develop
+2ea5175 -> 438abc7   refactor(portal): helper hospedarHuesped, pruebas en formato AAA y etiqueta del actor sin usuario
+354a016 -> 67e9b52   Initial commit
+37bddb3 -> 7400a17   Merge branch 'fix/d11-acciones-node24' into develop
+390b8c8 -> 07462ca   ci: actualizar acciones a versiones que corren en Node 24 (D-11)
+3bc2227 -> 5988384   test(tarifa): descuento por estadia larga con particion y valores limite (rojo)
+402f1e1 -> 0abfdf1   test(reservas): a las 8:30 p. m. de Colombia se reserva con entrada hoy (rojo, D-08)
+40c6bd4 -> a9a9f1b   test(mantenimiento): eliminar una evidencia redirige a la solicitud (rojo, D-09)
+4214bef -> 1d34e05   Merge branch 'feature/prueba-factura-interna' into develop
+45659bf -> 7b039ca   Arreglar los tests que quedaron rotos tras la conversion a hotel
+4608b63 -> 6170d7f   Merge branch 'develop' into main: version del examen final
+4a13f4b -> 64a4364   Merge branch 'develop' into main: informe tecnico final
+4c43791 -> 3537c59   docs(calidad): analisis de cobertura final (98,87 %, CI #19) y conteos actualizados
+4d20c62 -> 3644986   Guardar el consecutivo de facturas, reservas y pedidos
+4e51ddf -> 5d65b48   test(dobles): stub y spy del Facturador para aislar Cocina
+524d0a6 -> c15d899   Merge branch 'develop' into docs/evidencias-examen
+5312f82 -> cc08e86   Merge branch 'fix/d09-ruta-evidencia' into develop
+55a42d7 -> f2ddf12   docs: informe tecnico final del examen (docx y PDF)
+56792a0 -> d83181a   Merge branch 'feature/tdd-pedido-qr' into develop
+677be1e -> 5d20df1   Merge branch 'feature/pruebas-integracion-dobles' into develop
+6afa966 -> 2364ca2   test: cubrir las clausulas de guarda de Cocina, Recepcion y Housekeeping
+6c20448 -> 07e6ac9   test(caja-blanca): un caso por camino base de cambiarEstado, checkOut y porcentajeDescuento
+6f8a21a -> 9597d55   test(integracion): estrategia ascendente entre Facturador, Cocina, Recepcion y HTTP
+7118c0c -> 4ce5161   docs(diagramas): grafos de flujo, UML de clases y arquitectura del CI actualizada
+73d769e -> 276e06e   Merge branch 'feature/e2e-restaurante' into develop
+781a88a -> a88ee72   Merge branch 'feature/ci-nombre-e2e' into develop
+78ee6ae -> d1af473   ci: upload-artifact v6, la v5 aun apuntaba a Node 20 (D-11, re-prueba)
+7cf6372 -> 85646eb   Agregar el taller de automatizacion de la Unidad 3 resuelto
+7d0dce9 -> 3b35dd5   Cerrar fugas de seguridad críticas del sistema de tickets
+7ebae5a -> 721b77e   Refactor de Reservas y Facturacion: estados con nombre, IVA sin duplicar
+8277914 -> bc0e67d   test(estructura): torres, pisos, planos, areas y ubicaciones
+827b238 -> c100f21   test(operacion): aseo, mantenimiento, reservas, huespedes y facturas
+840cbb2 -> 856beee   Merge branch 'feature/pruebas-activos-estructura' into develop
+8532239 -> 1e54bcb   Pruebas de Reservas y Facturacion: flujo completo, unidad y dobles
+8719aaa -> 5657f84   Merge branch 'feature/pruebas-clausulas-guarda' into develop
+87dafb7 -> fd78955   Convertir el sistema de tickets de la clinica en gestion hotelera
+8a91049 -> e3b5a4c   docs(calidad): reporte del CI, integracion y dobles, SOLID y entradas validadas
+8c1d812 -> 024862a   test: quitar ExampleTest de la plantilla de Laravel (no verifica nada del sistema)
+8ea2b33 -> 5b1f76c   Agregar taller de la Unidad 3: plan de pruebas v1.0, riesgos, esfuerzo, métricas y criterios
+939fb12 -> 4a6414a   ci: umbral de cobertura en 70 %, etapa de complejidad y escaneo de secretos
+951e083 -> 95e5a75   test(activos): inventario, lugar unico, posicion en el plano y hoja de vida
+956bf7e -> 3f010e4   Pruebas independientes de los assets de Vite (arregla el build roto en CI)
+9684898 -> 22205bb   Merge branch 'feature/ci-retroalimentacion' into develop
+9d66b9f -> c87b93c   Merge branch 'fix/d11-acciones-node24' into develop
+a0778a2 -> 00e466d   Merge branch 'feature/ci-lineas-sin-cubrir' into develop
+a92cb29 -> cfa368e   fix(config): zona horaria America/Bogota configurable con APP_TIMEZONE (D-08)
+acca1b6 -> 5f50af3   docs(evidencias): git log --graph y shortlog para el item B6
+ad64a43 -> a33a278   docs(contribucion): convencion de commits, ramas y ciclo TDD
+af99376 -> e6d791e   Merge branch 'feature/pruebas-restaurante-portal' into develop
+b0dff3f -> 0dfde51   Usar layout del panel en Plano y ficha de equipo
+bc5342c -> 658c4cf   Agregar CI (GitHub Actions) y limpiar el resto de incidencias de Pint
+c0329d2 -> 84e6791   Merge branch 'docs/evidencias-examen' into develop
+c075873 -> 065c7bf   Umbral de cobertura en 40 % (corrige el build fallido a proposito)
+c0fc7b5 -> 9a894eb   feat(tarifa): descuento por estadia larga en la factura de hospedaje (verde)
+c13b68d -> 00bd3b1   docs(calidad): plan de pruebas v2.0, caja negra y blanca, matriz RF-CP, registro de defectos y escenarios de aceptacion
+c9cbf70 -> 90f1fc9   Agregar el taller de integracion continua de la Unidad 3 resuelto
+cb0f9ad -> 065f56d   Agregar PHPStan/Larastan para medir calidad estatica (nivel 5)
+d936ccc -> c78dfeb   Merge branch 'feature/calidad-estatica' into develop
+dddc8bb -> d189b51   chore(calidad): definir estandar de codigo, complejidad con Lizard y escaneo de secretos
+de2af46 -> bacfc00   Agregar suite automatizada de la Unidad 3: PHPUnit y Cypress con un solo comando
+e226e46 -> fca4812   ci: el umbral publica las lineas exactas sin cubrir por archivo
+e53e20c -> 7da1a3e   refactor(tarifa): el descuento vive en Reserva y se muestra en el estimado
+e551b21 -> 07e07af   docs: evidencias de herramientas, lista de chequeo del examen y README actualizado
+e781483 -> 2cf2816   fix(pruebas): eliminar prueba inestable que dependia de tokens aleatorios (D-10)
+e9d7476 -> b6eb73a   test(panel): personal, menu del restaurante, tablero, plano y auditoria
+e9efec9 -> 2f2c2aa   refactor(cocina): dividir crearPedido para dejar la complejidad ciclomatica en 5
+ead7e36 -> 37a97af   test: la recepcion ve la factura interna (FacturaController::show)
+ed4f244 -> d402d83   test(restaurante): ciclo del pedido, facturacion al entregar y portal del huesped
+ed52781 -> b7bbb10   Merge branch 'docs/evidencias-examen' into develop
+ef453ec -> 2f2c878   Merge branch 'fix/d08-zona-horaria' into develop
+f1bdf3e -> b9e3f5b   fix(mantenimiento): redirigir a panel.mantenimiento.show al borrar evidencia (D-09)
+f904d42 -> 187ea07   Merge branch 'feature/pruebas-panel-recepcion' into develop
+fa34aa6 -> e2bf033   Merge con README
+faf44cf -> 17ce9ed   ci: renombrar el job E2E, ahora corre 3 escenarios (reserva, doble reserva, restaurante)
+fd109a4 -> 0e64aa3   docs(pruebas): alinear los docblocks con la numeracion de RF del plan PP-HFESC-001
+fde529f -> 00a2fac   ci: publicar cada prueba fallida de PHPUnit como anotacion del pipeline
+ffaba25 -> 8da75ef   Autorir spec de Cypress para el flujo reserva -> checkin -> checkout -> factura

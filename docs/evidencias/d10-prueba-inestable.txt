@@ -1,6 +1,6 @@
 D-10 - Prueba inestable (flaky) en HabitacionAdminTest::test_el_tablero_muestra_las_habitaciones_filtradas
 
-Sintoma: ejecucion #12 del CI (commit af99376) fallo en "Pruebas PHPUnit con cobertura"; la #13 con el mismo codigo PHP paso.
+Sintoma: ejecucion #12 del CI (commit e6d791e) fallo en "Pruebas PHPUnit con cobertura"; la #13 con el mismo codigo PHP paso.
 Causa: assertDontSee('999') sobre HTML que contiene tokens aleatorios de 40 caracteres (CSRF y enlaces QR).
 Reproduccion local (60 ejecuciones de la prueba aislada):
   version anterior : 1 fallo de 60
