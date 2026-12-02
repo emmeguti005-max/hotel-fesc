@@ -49,11 +49,9 @@ class PortalTokenTest extends TestCase
         $this->assertDatabaseCount('pedidos', 0);
     }
 
+    /** D-06: el pedido desde el QR no tiene usuario logueado; la auditoria debe aceptarlo. */
     public function test_el_huesped_hospedado_puede_pedir_desde_el_qr(): void
     {
-        // Quitar esta linea cuando se corrija el defecto.
-        $this->markTestIncomplete('Defecto D-06: sin login, Auditoria::registrar falla porque auditoria.usuario_id no admite NULL.');
-
         $this->habitacion->update(['estado' => Habitacion::OCUPADA]);
         Reserva::create([
             'huesped_id' => Huesped::create($this->datosHuesped())->id,
@@ -70,6 +68,7 @@ class PortalTokenTest extends TestCase
         $this->post(route('portal.pedir', $this->habitacion->token), ['cantidades' => [$producto->id => 1]])
             ->assertRedirect();
 
-        $this->assertDatabaseCount('pedidos', 1);
+        $this->assertDatabaseHas('pedidos', ['habitacion_id' => $this->habitacion->id, 'forma_pago' => 'cargo_habitacion']);
+        $this->assertDatabaseHas('auditoria', ['accion' => 'crear_pedido', 'usuario_id' => null]);
     }
 }
