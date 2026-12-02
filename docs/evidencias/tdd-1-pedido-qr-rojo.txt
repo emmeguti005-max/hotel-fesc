@@ -1,0 +1,14 @@
+
+  [30;43;1m WARN [39;49;22m Option --colors cannot be used more than once
+
+   FAIL  Tests\Feature\PortalTokenTest
+  ⨯ el huesped hospedado puede pedir desde el qr                                                                 1.84s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\PortalTokenTest > el huesped hospedado puede pedir desde el qr                                 
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 500.
+Failed asserting that false is true.
+
+The following exception occurred during the last request:
+
+Stack trace:
+#17 C:\Users\emmeg\Downloads\hotel-fesc\hotel-fesc\hotel-fesc\app\Models\Auditoria.php(28): Illuminate\Database\Eloquent\Model::__callStatic('create', Array)

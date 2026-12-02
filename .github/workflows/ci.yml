@@ -19,12 +19,33 @@ permissions:
   contents: read
 
 env:
-  # Umbral de calidad: cobertura mínima de líneas (CS-3 del Plan de Pruebas: >= 40 %;
-  # medida en CI el 18/11/2026: 42,89 %). Se sube por sprint con la
-  # variable de repositorio COBERTURA_MINIMA (Settings > Secrets and variables > Actions > Variables).
-  COBERTURA_MINIMA: ${{ vars.COBERTURA_MINIMA || '40' }}
+  # Umbral de calidad: cobertura mínima de líneas. Examen final (ítem C6): >= 70 %, meta 80 %.
+  # Historial: 40 % en la Unidad 3 (cobertura medida 42,89 % el 18/11/2026).
+  # Se puede ajustar con la variable de repositorio COBERTURA_MINIMA.
+  COBERTURA_MINIMA: ${{ vars.COBERTURA_MINIMA || '70' }}
+  # Complejidad ciclomática máxima por función (ítem B2).
+  CCN_MAXIMO: '10'
 
 jobs:
+  secretos:
+    name: Escaneo de secretos (gitleaks, todo el historial)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Descargar el código con todo el historial
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks detect
+        env:
+          GITLEAKS_VERSION: '8.21.2'
+        run: |
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar xz gitleaks
+          ./gitleaks version
+          ./gitleaks detect --source . --config .gitleaks.toml --redact --verbose --exit-code 1
+
   calidad:
     name: Calidad (estilo, PHPStan, PHPUnit y cobertura)
     runs-on: ubuntu-24.04
@@ -32,7 +53,7 @@ jobs:
 
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: PHP 8.3 con PCOV
         uses: shivammathur/setup-php@v2
@@ -50,7 +71,7 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Caché de dependencias de Composer
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
@@ -70,7 +91,13 @@ jobs:
       - name: Análisis estático (PHPStan / Larastan nivel 5)
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=github
 
+      - name: Complejidad ciclomática (Lizard, CCN <= 10 por función)
+        run: |
+          python3 -m pip install --quiet --user lizard
+          python3 -m lizard app -l php --CCN "$CCN_MAXIMO" --warnings_only
+
       - name: Pruebas PHPUnit con cobertura
+        id: phpunit
         run: >
           vendor/bin/phpunit
           --coverage-clover build/coverage/clover.xml
@@ -78,12 +105,16 @@ jobs:
           --coverage-text=build/coverage/resumen.txt
           --log-junit build/junit.xml
 
+      - name: Publicar las pruebas fallidas como anotaciones
+        if: failure() && steps.phpunit.outcome == 'failure'
+        run: php scripts/fallos-junit.php build/junit.xml
+
       - name: Umbral de cobertura (quality gate)
         run: php scripts/umbral-cobertura.php build/coverage/clover.xml "$COBERTURA_MINIMA" build/junit.xml
 
       - name: Publicar el reporte como artefacto
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: reporte-pruebas-${{ github.run_number }}
           path: build/
@@ -91,14 +122,14 @@ jobs:
           if-no-files-found: warn
 
   e2e:
-    name: E2E (Cypress, reserva -> check-in -> check-out -> factura)
+    name: E2E (Cypress, 3 escenarios de aceptacion)
     needs: calidad
     runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: PHP 8.3
         uses: shivammathur/setup-php@v2
@@ -113,7 +144,7 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Caché de dependencias de Composer
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
@@ -123,13 +154,13 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Node 22 con caché de npm
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
 
       - name: Caché del binario de Cypress
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/Cypress
           key: cypress-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -148,7 +179,7 @@ jobs:
 
       - name: Capturas de Cypress si falla
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: cypress-capturas-${{ github.run_number }}
           path: cypress/screenshots

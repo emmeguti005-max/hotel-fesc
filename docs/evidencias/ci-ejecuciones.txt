@@ -1,0 +1,21 @@
+Ejecuciones del workflow CI (.github/workflows/ci.yml) - API de GitHub Actions, consultada el 2026-12-02
+#    commit   rama     resultado  duracion  inicio (UTC)      enlace
+1    fa34aa6  main     failure    33 s      2026-10-21 23:49  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/39695882785
+2    2d1ce80  develop  failure    40 s      2026-11-19 00:29  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44429411277
+3    956bf7e  develop  success    98 s      2026-11-19 00:31  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44429700517
+4    07b98b1  develop  failure    40 s      2026-11-19 00:37  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44430553590
+5    c075873  develop  success    121 s     2026-11-19 00:39  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44430769427
+6    c075873  main     success    145 s     2026-11-19 00:42  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44431131858
+7    c9cbf70  develop  success    116 s     2026-11-19 00:48  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44431990700
+8    c9cbf70  main     success    108 s     2026-11-19 00:48  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/44431999493
+9    d936ccc  develop  failure    50 s      2026-12-02 19:45  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46955500849
+10   ef453ec  develop  failure    41 s      2026-12-02 19:50  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46956579628
+11   840cbb2  develop  success    116 s     2026-12-02 19:54  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46957224721
+12   af99376  develop  failure    41 s      2026-12-02 19:56  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46957703933
+13   9684898  develop  success    93 s      2026-12-02 19:59  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46958238233
+14   2e2ac91  develop  cancelled  53 s      2026-12-02 20:06  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46959607144
+15   37bddb3  develop  success    156 s     2026-12-02 20:07  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46959740485
+16   9d66b9f  develop  success    147 s     2026-12-02 20:10  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46960309633
+17   ed52781  develop  success    147 s     2026-12-02 20:15  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46961278846
+18   acca1b6  develop  success    145 s     2026-12-02 20:25  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963201800
+19   4214bef  develop  success    115 s     2026-12-02 20:30  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963997478

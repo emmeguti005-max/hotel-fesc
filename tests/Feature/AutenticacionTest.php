@@ -74,4 +74,18 @@ class AutenticacionTest extends TestCase
         $this->actingAs($admin)->get(route('panel.estructura.torres'))->assertOk();
         $this->actingAs($admin)->get(route('panel.auditoria'))->assertOk();
     }
+
+    public function test_el_formulario_de_login_se_muestra_al_visitante(): void
+    {
+        $this->get(route('login'))->assertOk()->assertViewIs('auth.login');
+    }
+
+    public function test_cerrar_sesion_desautentica_y_vuelve_al_login(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->post(route('logout'))->assertRedirect(route('login'));
+
+        $this->assertGuest();
+    }
 }

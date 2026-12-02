@@ -1,0 +1,38 @@
+[notice] Líneas sin cubrir:
+  app/Http/Controllers/AuthController.php: 15,55,57,58,60
+  app/Http/Controllers/FacturaController.php: 35
+  app/Http/Controllers/HabitacionController.php: 52
+  app/Http/Controllers/PedidoController.php: 92
+  app/Http/Requests/StoreSolicitudRequest.php: 52,56
+  app/Models/Evidencia.php: 19
+  app/Models/Factura.php: 50
+  app/Models/FacturaItem.php: 22
+  app/Models/Habitacion.php: 75
+  app/Models/PedidoItem.php: 21,26
+  app/Models/Seguimiento.php: 14,19
+  app/Models/TareaAseo.php: 34
+  app/Models/User.php: 80
+  app/Services/Cocina.php: 31,70,80,95
+  app/Services/Housekeeping.php: 20,45
+  app/Services/Recepcion.php: 75,79
+[notice] Cobertura por archivo (bajo 100 %):
+  app/Models/FacturaItem.php 0/1 (0.0 %)
+  app/Models/PedidoItem.php 0/2 (0.0 %)
+  app/Models/Seguimiento.php 0/2 (0.0 %)
+  app/Models/Evidencia.php 1/2 (50.0 %)
+  app/Models/TareaAseo.php 3/4 (75.0 %)
+  app/Http/Controllers/AuthController.php 23/28 (82.1 %)
+  app/Models/Factura.php 10/11 (90.9 %)
+  app/Models/Habitacion.php 10/11 (90.9 %)
+  app/Services/Housekeeping.php 22/24 (91.7 %)
+  app/Http/Requests/StoreSolicitudRequest.php 25/27 (92.6 %)
+  app/Models/User.php 14/15 (93.3 %)
+  app/Services/Cocina.php 68/72 (94.4 %)
+  app/Http/Controllers/FacturaController.php 24/25 (96.0 %)
+  app/Services/Recepcion.php 61/63 (96.8 %)
+  app/Http/Controllers/PedidoController.php 46/47 (97.9 %)
+  app/Http/Controllers/HabitacionController.php 64/65 (98.5 %)
+[notice] Resumen de PHPUnit:
+  217 pruebas, 596 aserciones, 0 fallos, 0 errores, 0 omitidas, 6.67 s
+[notice] Umbral de cobertura:
+  Cobertura de líneas: 1207 / 1235 = 97.73 % (mínimo 70.00 %) -> APROBADO

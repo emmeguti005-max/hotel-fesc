@@ -3,9 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Habitacion;
-use App\Models\Huesped;
 use App\Models\Producto;
-use App\Models\Reserva;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreaHotel;
 use Tests\TestCase;
@@ -21,7 +19,6 @@ class PortalTokenTest extends TestCase
     {
         parent::setUp();
 
-        $this->withoutVite();
         $this->habitacion = $this->crearHabitacion(['numero' => '305']);
     }
 
@@ -49,27 +46,19 @@ class PortalTokenTest extends TestCase
         $this->assertDatabaseCount('pedidos', 0);
     }
 
+    /** D-06: el pedido desde el QR no tiene usuario logueado; la auditoria debe aceptarlo. */
     public function test_el_huesped_hospedado_puede_pedir_desde_el_qr(): void
     {
-        // Quitar esta linea cuando se corrija el defecto.
-        $this->markTestIncomplete('Defecto D-06: sin login, Auditoria::registrar falla porque auditoria.usuario_id no admite NULL.');
-
-        $this->habitacion->update(['estado' => Habitacion::OCUPADA]);
-        Reserva::create([
-            'huesped_id' => Huesped::create($this->datosHuesped())->id,
-            'habitacion_id' => $this->habitacion->id,
-            'fecha_entrada' => today(),
-            'fecha_salida' => today()->addDay(),
-            'adultos' => 1,
-            'tarifa_noche' => $this->habitacion->tarifa_noche,
-            'estado' => Reserva::EN_CURSO,
-            'checkin_at' => now(),
-        ]);
+        // Arrange
+        $this->hospedarHuesped($this->habitacion);
         $producto = Producto::create(['nombre' => 'Desayuno', 'categoria' => 'desayuno', 'precio' => 20000, 'disponible' => true]);
 
-        $this->post(route('portal.pedir', $this->habitacion->token), ['cantidades' => [$producto->id => 1]])
-            ->assertRedirect();
+        // Act
+        $respuesta = $this->post(route('portal.pedir', $this->habitacion->token), ['cantidades' => [$producto->id => 1]]);
 
-        $this->assertDatabaseCount('pedidos', 1);
+        // Assert
+        $respuesta->assertRedirect();
+        $this->assertDatabaseHas('pedidos', ['habitacion_id' => $this->habitacion->id, 'forma_pago' => 'cargo_habitacion']);
+        $this->assertDatabaseHas('auditoria', ['accion' => 'crear_pedido', 'usuario_id' => null]);
     }
 }

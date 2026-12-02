@@ -67,7 +67,7 @@
                 @forelse ($registros as $registro)
                     <tr class="hover:bg-stone-50">
                         <td class="px-4 py-3 text-stone-500 whitespace-nowrap">{{ $registro->fecha->format('d/m/Y H:i') }}</td>
-                        <td class="px-4 py-3">{{ $registro->usuario->nombre ?? '—' }}</td>
+                        <td class="px-4 py-3">{{ $registro->usuario->nombre ?? 'Huésped (portal QR)' }}</td>
                         <td class="px-4 py-3">{{ ucfirst(str_replace('_', ' ', $registro->accion)) }}</td>
                         <td class="px-4 py-3 text-stone-600">{{ $registro->entidad }}{{ $registro->entidad_id ? ' #'.$registro->entidad_id : '' }}</td>
                         <td class="px-4 py-3 text-stone-600 max-w-xs truncate">{{ $registro->detalle ?? '—' }}</td>

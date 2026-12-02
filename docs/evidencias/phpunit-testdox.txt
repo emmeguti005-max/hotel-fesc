@@ -1,0 +1,302 @@
+PHPUnit 11.5.56 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.12
+Configuration: C:\Users\emmeg\Downloads\hotel-fesc\hotel-fesc\hotel-fesc\phpunit.xml
+
+...............................................................  63 / 227 ( 27%)
+............................................................... 126 / 227 ( 55%)
+............................................................... 189 / 227 ( 83%)
+......................................                          227 / 227 (100%)
+
+Time: 00:07.527, Memory: 64.00 MB
+
+Activos (Tests\Feature\Activos)
+ ✔ El inventario filtra por tipo estado lugar y texto
+ ✔ Muestra los formularios de alta y edicion
+ ✔ Registra un activo en una habitacion
+ ✔ Exige exactamente un lugar
+ ✔ Actualiza un activo y lo mueve a una zona comun
+ ✔ Guarda la posicion en el plano dentro de 0 a 100
+ ✔ La ficha muestra el lugar y la hoja de vida
+ ✔ Solo el admin elimina y no si tiene historial
+ ✔ Un activo sin lugar se describe con guion
+
+Aseo Flujo (Tests\Feature\AseoFlujo)
+ ✔ Iniciar y terminar deja la habitacion disponible
+ ✔ Solo quien inicio la limpieza puede terminarla
+
+Aseo Panel (Tests\Feature\AseoPanel)
+ ✔ El personal de aseo solo ve sus tareas y las libres
+ ✔ Recepcion crea una tarea asignada a personal de aseo
+ ✔ No se asigna una tarea a quien no es de aseo
+ ✔ Reasigna solo tareas pendientes
+ ✔ No se inicia una tarea asignada a otra persona
+ ✔ El repaso diario con huesped mantiene la habitacion ocupada
+ ✔ El registro de personal resume tareas y minutos por persona
+ ✔ Aseo no entra al registro de personal
+
+Autenticacion (Tests\Feature\Autenticacion)
+ ✔ Un visitante sin cuenta no puede ver el plano ni la ficha de equipo
+ ✔ Login con credenciales correctas entra al panel
+ ✔ Login con credenciales incorrectas falla
+ ✔ Una cuenta desactivada no puede entrar
+ ✔ Un tecnico no admin no puede entrar a estructura ni auditoria
+ ✔ Un admin si puede entrar a estructura y auditoria
+ ✔ El formulario de login se muestra al visitante
+ ✔ Cerrar sesion desautentica y vuelve al login
+
+Caminos Base (Tests\Feature\CaminosBase)
+ ✔ Cambiar estado p1 ocupada
+ ✔ Cambiar estado p2 disponible desde sucia
+ ✔ Cambiar estado p3 disponible desde bloqueada
+ ✔ Cambiar estado p4 a mantenimiento
+ ✔ Cambiar estado p5 sucia sin tarea
+ ✔ Cambiar estado p6 sucia con tarea abierta
+ ✔ Checkout p1 reserva no en curso
+ ✔ Checkout p2 pedidos abiertos
+ ✔ Checkout p3 camino feliz
+ ✔ Tarifa p1 noches invalidas
+ ✔ Tarifa p2 sin tramos
+ ✔ Tarifa p3 primer tramo
+ ✔ Tarifa p4 ningun tramo
+
+Cargo Habitacion (Tests\Feature\CargoHabitacion)
+ ✔ El cargo a la habitacion aparece en la factura del checkout
+ ✔ No deja hacer checkout con un pedido sin entregar
+
+Clausulas De Guarda (Tests\Unit\ClausulasDeGuarda)
+ ✔ Un pedido sin productos se rechaza
+ ✔ El cargo a la habitacion no aplica a una mesa
+ ✔ No se carga a una habitacion sin huesped
+ ✔ Un producto agotado rechaza todo el pedido
+ ✔ No se hace checkin de una estadia ya en curso
+ ✔ No se hace checkin si la habitacion esta sucia
+ ✔ No se inicia dos veces la misma tarea de aseo
+ ✔ No se termina una tarea que no se ha iniciado
+
+Cocina Dobles (Tests\Unit\CocinaDobles)
+ ✔ Stub del facturador permite verificar solo el estado entregado
+ ✔ Spy comprueba que se facturo una vez al entregar
+ ✔ Spy comprueba que no se factura un cargo a la habitacion
+ ✔ Spy comprueba que no se factura en pasos intermedios
+
+Dinero (Tests\Unit\Dinero)
+ ✔ Iva redondea a dos decimales
+ ✔ Iva usa el porcentaje configurado
+ ✔ Cop formatea pesos colombianos sin decimales
+
+Estructura Hotel (Tests\Feature\EstructuraHotel)
+ ✔ Crud de torres
+ ✔ No elimina una torre con pisos ni acepta nombre vacio
+ ✔ Crea y elimina pisos dentro del rango permitido
+ ✔ Solo puede existir un sotano
+ ✔ No elimina un piso con habitaciones
+ ✔ Sube reemplaza y elimina el plano del piso
+ ✔ Crud de areas y proteccion si tiene ubicaciones
+ ✔ Crud de ubicaciones y proteccion si tiene activos
+
+Factura (Tests\Feature\Factura)
+ ✔ Admin puede anular una factura emitida
+ ✔ No se puede anular una factura ya anulada
+ ✔ Anular una factura libera sus pedidos para poder refacturarlos
+ ✔ Recepcion ve la factura interna con su numero y total
+
+Facturador Totales (Tests\Unit\FacturadorTotales)
+ ✔ Sin consumos factura solo el hospedaje
+ ✔ Con consumos suma el restaurante y marca el pedido como facturado
+ ✔ La factura y la reserva reciben su consecutivo
+ ✔ Un pedido sin entregar no entra en la factura
+ ✔ Estadia larga incluye la linea de descuento
+
+Habitacion Admin (Tests\Feature\HabitacionAdmin)
+ ✔ El tablero muestra las habitaciones filtradas
+ ✔ La ficha muestra el huesped hospedado
+ ✔ El admin ve los formularios de crear y editar
+ ✔ El admin crea una habitacion y queda auditada
+ ✔ No permite numeros repetidos ni capacidad fuera de rango
+ ✔ El admin actualiza la tarifa conservando el mismo numero
+ ✔ Se elimina una habitacion sin historial
+ ✔ No se elimina una habitacion con reservas
+ ✔ Recepcion no puede crear habitaciones
+ ✔ Marcarla sucia crea una tarea de aseo profunda
+ ✔ Marcarla sucia otra vez no duplica la tarea pendiente
+ ✔ Una habitacion ocupada no cambia de estado a mano
+ ✔ Solo desde mantenimiento o bloqueo vuelve a disponible
+
+Integracion Ascendente (Tests\Feature\IntegracionAscendente)
+ ✔ Nivel2 cocina con facturador real emite la factura al entregar
+ ✔ Nivel2 estadia con consumo checkout y aseo
+ ✔ Nivel3 del qr del huesped a la factura del checkout
+ ✔ Nivel3 el checkout se bloquea con pedidos abiertos
+
+Mantenimiento Panel (Tests\Feature\MantenimientoPanel)
+ ✔ La bandeja filtra por estado prioridad lugar torre y vencidas
+ ✔ Las zonas comunes se filtran aparte
+ ✔ Exporta csv con bom y comillas escapadas
+ ✔ La ficha muestra el reporte y permite comentar
+ ✔ Cerrar con comentario registra tecnico fecha y nota
+ ✔ El estado de cierre debe ser valido
+ ✔ Un reporte dentro del sla no esta vencido
+
+Menu Restaurante (Tests\Feature\MenuRestaurante)
+ ✔ El restaurante ve el menu agrupado por categoria
+ ✔ Agrega un producto valido
+ ✔ Rechaza precio negativo y categoria inexistente
+ ✔ Actualiza el precio de un producto
+ ✔ Alternar marca agotado y luego disponible
+ ✔ Recepcion no administra el menu
+
+Panel Solicitud (Tests\Feature\PanelSolicitud)
+ ✔ Un tecnico puede tomar una solicitud pendiente
+ ✔ No se puede tomar dos veces la misma solicitud
+ ✔ Cerrar una solicitud ya cerrada falla
+ ✔ Un tecnico puede adjuntar una foto de evidencia
+ ✔ Rechaza un archivo que no es imagen como evidencia
+ ✔ Un tecnico puede eliminar una foto de evidencia
+
+Pedido Transiciones (Tests\Unit\PedidoTransiciones)
+ ✔ Cada estado avanza solo al siguiente with data set "recibido pasa a preparacion"
+ ✔ Cada estado avanza solo al siguiente with data set "preparacion pasa a listo"
+ ✔ Cada estado avanza solo al siguiente with data set "listo pasa a despachado"
+ ✔ Cada estado avanza solo al siguiente with data set "despachado pasa a entregado"
+ ✔ Un pedido cerrado no puede avanzar with data set "entregado"
+ ✔ Un pedido cerrado no puede avanzar with data set "cancelado"
+ ✔ Al entregar un pedido pagado en el momento se emite su factura
+
+Pedidos Restaurante (Tests\Feature\PedidosRestaurante)
+ ✔ El formulario lista productos y habitaciones ocupadas
+ ✔ Toma un pedido de mesa y calcula el total
+ ✔ La mesa es obligatoria cuando el origen es mesa
+ ✔ El pedido recorre todos los estados y al entregarse se factura
+ ✔ Un pedido cargado a la habitacion no se factura al entregarse
+ ✔ Tablero registro imprimible e historial
+ ✔ Cancela un pedido en cocina pero no uno despachado
+ ✔ Un pedido cerrado no avanza
+
+Permisos Por Rol (Tests\Feature\PermisosPorRol)
+ ✔ Matriz de rol y ruta with data set "admin en panel.reservas.index"
+ ✔ Matriz de rol y ruta with data set "recepcion en panel.reservas.index"
+ ✔ Matriz de rol y ruta with data set "aseo en panel.reservas.index"
+ ✔ Matriz de rol y ruta with data set "restaurante en panel.reservas.index"
+ ✔ Matriz de rol y ruta with data set "mantenimiento en panel.reservas.index"
+ ✔ Matriz de rol y ruta with data set "admin en panel.facturas.index"
+ ✔ Matriz de rol y ruta with data set "recepcion en panel.facturas.index"
+ ✔ Matriz de rol y ruta with data set "aseo en panel.facturas.index"
+ ✔ Matriz de rol y ruta with data set "restaurante en panel.facturas.index"
+ ✔ Matriz de rol y ruta with data set "mantenimiento en panel.facturas.index"
+ ✔ Matriz de rol y ruta with data set "admin en panel.aseo.index"
+ ✔ Matriz de rol y ruta with data set "recepcion en panel.aseo.index"
+ ✔ Matriz de rol y ruta with data set "aseo en panel.aseo.index"
+ ✔ Matriz de rol y ruta with data set "restaurante en panel.aseo.index"
+ ✔ Matriz de rol y ruta with data set "mantenimiento en panel.aseo.index"
+ ✔ Matriz de rol y ruta with data set "admin en panel.pedidos.index"
+ ✔ Matriz de rol y ruta with data set "recepcion en panel.pedidos.index"
+ ✔ Matriz de rol y ruta with data set "aseo en panel.pedidos.index"
+ ✔ Matriz de rol y ruta with data set "restaurante en panel.pedidos.index"
+ ✔ Matriz de rol y ruta with data set "mantenimiento en panel.pedidos.index"
+ ✔ Matriz de rol y ruta with data set "admin en panel.mantenimiento.index"
+ ✔ Matriz de rol y ruta with data set "recepcion en panel.mantenimiento.index"
+ ✔ Matriz de rol y ruta with data set "aseo en panel.mantenimiento.index"
+ ✔ Matriz de rol y ruta with data set "restaurante en panel.mantenimiento.index"
+ ✔ Matriz de rol y ruta with data set "mantenimiento en panel.mantenimiento.index"
+ ✔ Matriz de rol y ruta with data set "admin en panel.auditoria"
+ ✔ Matriz de rol y ruta with data set "recepcion en panel.auditoria"
+ ✔ Matriz de rol y ruta with data set "aseo en panel.auditoria"
+ ✔ Matriz de rol y ruta with data set "restaurante en panel.auditoria"
+ ✔ Matriz de rol y ruta with data set "mantenimiento en panel.auditoria"
+
+Personal (Tests\Feature\Personal)
+ ✔ El admin lista y filtra el personal por rol
+ ✔ El admin ve el formulario de alta y de edicion
+ ✔ El admin agrega una persona activa con clave cifrada
+ ✔ Rechaza correo repetido rol inexistente y clave corta
+ ✔ Editar sin clave conserva la anterior y puede desactivar
+ ✔ El admin no puede quitarse su propio rol
+ ✔ Otro rol no entra a personal
+
+Portal Huesped (Tests\Feature\PortalHuesped)
+ ✔ La portada publica carga
+ ✔ Con estadia activa el portal muestra el menu
+ ✔ El huesped pide aseo una sola vez
+ ✔ Sin estadia activa no se puede pedir aseo
+ ✔ El reporte de un huesped hospedado entra con prioridad alta
+ ✔ Sin huesped el reporte entra con prioridad media y valida el tipo
+ ✔ El seguimiento publico del pedido usa el token
+ ✔ El formulario publico de reporte y el comprobante de cierre
+
+Portal Token (Tests\Feature\PortalToken)
+ ✔ Con el token correcto se ve la habitacion
+ ✔ Un token inexistente responde 404
+ ✔ El id secuencial no sirve como token
+ ✔ Un token invalido no puede pedir al restaurante
+ ✔ El huesped hospedado puede pedir desde el qr
+
+Recepcion Check Out Unit (Tests\Unit\RecepcionCheckOutUnit)
+ ✔ Checkout delega la emision de la factura en el facturador
+ ✔ Checkout no llama al facturador si la reserva no esta en curso
+
+Reserva Flujo (Tests\Feature\ReservaFlujo)
+ ✔ Recepcion puede crear una reserva
+ ✔ No se puede reservar una habitacion ya reservada en esas fechas
+ ✔ No se puede reservar por encima de la capacidad
+ ✔ Checkin ocupa la habitacion
+ ✔ Checkout factura la estadia y manda la habitacion a aseo
+ ✔ No se puede hacer checkout de una reserva que no esta en curso
+ ✔ Cancelar una reserva reservada
+
+Reserva Limites (Tests\Feature\ReservaLimites)
+ ✔ Limites de fechas with data set "una noche, el minimo valido"
+ ✔ Limites de fechas with data set "salida igual a la entrada"
+ ✔ Limites de fechas with data set "salida anterior a la entrada"
+ ✔ Limites de fechas with data set "entrada hoy, el limite valido"
+ ✔ Limites de fechas with data set "entrada ayer, ya vencida"
+ ✔ Limites de cupo with data set "capacidad exacta con adultos"
+ ✔ Limites de cupo with data set "capacidad exacta con un nino"
+ ✔ Limites de cupo with data set "capacidad + 1 con adultos"
+ ✔ Limites de cupo with data set "capacidad + 1 con un nino"
+
+Reservas Panel (Tests\Feature\ReservasPanel)
+ ✔ Las vistas del listado separan llegadas hospedados e historial
+ ✔ El formulario no ofrece habitaciones bloqueadas
+ ✔ Reserva con checkin inmediato deja la habitacion ocupada
+ ✔ La ficha muestra el estimado con descuento por estadia larga
+ ✔ Cancela una reserva pendiente pero no una en curso
+ ✔ El checkout exige una forma de pago valida
+ ✔ El directorio de huespedes busca por nombre o documento
+ ✔ Las facturas se filtran y totalizan solo las emitidas
+ ✔ La factura publica se consulta con el token
+
+Solicitud Publica (Tests\Feature\SolicitudPublica)
+ ✔ Cualquiera puede reportar un problema sin cuenta
+ ✔ No deja elegir un equipo que no pertenece a la ubicacion elegida
+ ✔ La url publica usa un token no el id secuencial
+ ✔ El comprobante no esta disponible hasta que la solicitud se cierra
+
+Tablero YPlano (Tests\Feature\TableroYPlano)
+ ✔ El tablero calcula la ocupacion sobre habitaciones vendibles
+ ✔ El tablero sin habitaciones no divide por cero
+ ✔ Panel lleva a cada rol a su pantalla
+ ✔ El plano lista torres y muestra equipos con y sin posicion
+ ✔ La auditoria filtra por usuario accion y fechas
+ ✔ El tablero cuenta reportes de mantenimiento abiertos
+
+Tarifa Descuento (Tests\Unit\TarifaDescuento)
+ ✔ Porcentaje de descuento segun las noches with data set "V1 limite inferior (1 noche)"
+ ✔ Porcentaje de descuento segun las noches with data set "V1 representante (3 noches)"
+ ✔ Porcentaje de descuento segun las noches with data set "V1 limite superior (6 noches)"
+ ✔ Porcentaje de descuento segun las noches with data set "V2 limite inferior (7 noches)"
+ ✔ Porcentaje de descuento segun las noches with data set "V2 representante (10 noches)"
+ ✔ Porcentaje de descuento segun las noches with data set "V2 limite superior (13 noches)"
+ ✔ Porcentaje de descuento segun las noches with data set "V3 limite inferior (14 noches)"
+ ✔ Porcentaje de descuento segun las noches with data set "V3 representante (30 noches)"
+ ✔ Rechaza estadias de menos de una noche with data set "I1 limite (0 noches)"
+ ✔ Rechaza estadias de menos de una noche with data set "I1 representante (-5 noches)"
+ ✔ El valor del descuento es el porcentaje sobre el hospedaje
+ ✔ Sin descuento el valor es cero
+ ✔ Sin tramos configurados no hay descuento
+
+Zona Horaria (Tests\Feature\ZonaHoraria)
+ ✔ A las 8 30 pm de colombia se puede reservar con entrada hoy
+ ✔ Las fechas se muestran en hora de colombia
+
+OK (227 tests, 621 assertions)

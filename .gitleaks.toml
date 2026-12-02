@@ -1,0 +1,15 @@
+# Escaneo de secretos (gitleaks) - Hotel FESC.
+# Se usan las reglas por defecto de gitleaks (claves de API, tokens, llaves privadas,
+# contraseñas en URLs de conexión, etc.). Solo se excluyen archivos de ejemplo sin valores reales.
+title = "gitleaks Hotel FESC"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Plantillas sin secretos reales"
+paths = [
+    '''\.env\.example$''',
+    '''composer\.lock$''',
+    '''package-lock\.json$''',
+]

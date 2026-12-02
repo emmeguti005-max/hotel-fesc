@@ -1,0 +1,30 @@
+Anotaciones de la ejecucion #19 del CI (commit 4214bef) - https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963997478
+
+[notice] Líneas sin cubrir:
+  app/Http/Controllers/HabitacionController.php: 52
+  app/Http/Controllers/PedidoController.php: 92
+  app/Http/Requests/StoreSolicitudRequest.php: 52,56
+  app/Models/Evidencia.php: 19
+  app/Models/Factura.php: 50
+  app/Models/FacturaItem.php: 22
+  app/Models/Habitacion.php: 75
+  app/Models/PedidoItem.php: 21,26
+  app/Models/Seguimiento.php: 14,19
+  app/Models/TareaAseo.php: 34
+  app/Models/User.php: 80
+[notice] Cobertura por archivo (bajo 100 %):
+  app/Models/FacturaItem.php 0/1 (0.0 %)
+  app/Models/PedidoItem.php 0/2 (0.0 %)
+  app/Models/Seguimiento.php 0/2 (0.0 %)
+  app/Models/Evidencia.php 1/2 (50.0 %)
+  app/Models/TareaAseo.php 3/4 (75.0 %)
+  app/Models/Factura.php 10/11 (90.9 %)
+  app/Models/Habitacion.php 10/11 (90.9 %)
+  app/Http/Requests/StoreSolicitudRequest.php 25/27 (92.6 %)
+  app/Models/User.php 14/15 (93.3 %)
+  app/Http/Controllers/PedidoController.php 46/47 (97.9 %)
+  app/Http/Controllers/HabitacionController.php 64/65 (98.5 %)
+[notice] Resumen de PHPUnit:
+  227 pruebas, 621 aserciones, 0 fallos, 0 errores, 0 omitidas, 4.42 s
+[notice] Umbral de cobertura:
+  Cobertura de líneas: 1221 / 1235 = 98.87 % (mínimo 70.00 %) -> APROBADO
