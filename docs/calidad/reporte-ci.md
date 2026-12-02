@@ -43,6 +43,8 @@ y correo de GitHub al autor cuando falla.
 | 15 | `37bddb3` | ✔ | D-10 corregido; aviso de Node 20 en upload-artifact (D-11) | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46959740485) |
 | 16 | `9d66b9f` | ✔ | D-11 corregido: sin avisos | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46960309633) |
 | 17 | `ed52781` | ✔ | Anotación nueva con las líneas sin cubrir | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46961278846) |
+| 18 | `acca1b6` | ✔ | Cláusulas de guarda: 98,79 % | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963201800) |
+| 19 | `4214bef` | ✔ | Vista interna de factura: 98,87 %, 227 pruebas | [run](https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963997478) |
 
 Ejecuciones posteriores (merge a `main` y tag) se ven en la pestaña Actions del repositorio.
 
@@ -50,11 +52,11 @@ Ejecuciones posteriores (merge a `main` y tag) se ven en la pestaña Actions del
 
 | Métrica | Valor |
 |---------|-------|
-| Ejecuciones totales / exitosas | 17 / 10 (58,8 %); sin contar los fallos provocados o esperados (#4, #9, #10) y la cancelada (#14): 10 de 13 (76,9 %) |
+| Ejecuciones totales / exitosas (hasta la #19) | 19 / 12 (63,2 %); sin contar los fallos provocados o esperados (#4, #9, #10) y la cancelada (#14): 12 de 15 (80 %) |
 | Duración media de una ejecución verde | ≈ 2 min (93–156 s) |
 | Tiempo medio de recuperación (MTTR) | #2→#3 3 min, #4→#5 2 min, #9→#11 9 min, #12→#13 3 min → ≈ 4,3 min |
 | Fallo más rápido detectado | ≈ 40 s (fail fast: el E2E no gasta su minuto) |
-| Estado actual | 3+ ejecuciones verdes consecutivas (#15, #16, #17) |
+| Estado actual | 5 ejecuciones verdes consecutivas (#15 a #19) |
 
 ## 4. Reflexión crítica (D7)
 

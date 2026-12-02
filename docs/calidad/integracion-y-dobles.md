@@ -26,7 +26,7 @@ en el nivel recién agregado.
 | `test_nivel3_del_qr_del_huesped_a_la_factura_del_checkout` | HTTP + middleware + Cocina + Recepcion | flujo completo desde el portal público (cubre D-06) |
 | `test_nivel3_el_checkout_se_bloquea_con_pedidos_abiertos` | HTTP + Recepcion + Cocina | el check-out se rechaza con un pedido sin entregar y no se factura |
 
-Además, las demás clases Feature (184 pruebas en total) integran controlador + validación + servicio + base
+Además, las demás clases Feature (185 pruebas en total) integran controlador + validación + servicio + base
 SQLite en memoria con `RefreshDatabase`.
 
 ## Dobles de prueba

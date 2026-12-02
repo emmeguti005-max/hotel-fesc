@@ -32,7 +32,7 @@ cobertura), **fiabilidad** (transacciones, regresión en CI) y **compatibilidad*
 | Nivel | Técnica | Herramienta | Cantidad |
 |-------|---------|-------------|----------|
 | Unitaria | Caja negra (EP/BVA), TDD, dobles | PHPUnit 11.5 + Mockery | 42 pruebas en `tests/Unit` |
-| Integración | Ascendente, caja blanca (caminos base) | PHPUnit Feature + SQLite en memoria | 184 pruebas en `tests/Feature` |
+| Integración | Ascendente, caja blanca (caminos base) | PHPUnit Feature + SQLite en memoria | 185 pruebas en `tests/Feature` |
 | Sistema / aceptación | Escenarios por rol (Page Object, esperas explícitas) | Cypress 16 | 3 escenarios (`cypress/e2e`) |
 | Estática | Estilo, tipos, complejidad, secretos | Pint (PSR-12), PHPStan nivel 5, Lizard, gitleaks | En cada push |
 
@@ -77,15 +77,15 @@ de cobertura nuevo.
 
 | Métrica | Fórmula | Fuente | Umbral | Valor obtenido | ¿Cumple? |
 |---------|---------|--------|--------|----------------|----------|
-| Cobertura de líneas | ejecutadas ÷ ejecutables × 100 | PCOV + `scripts/umbral-cobertura.php` (CI #16) | ≥ 70 % (meta 80 %) | 1.207 ÷ 1.235 = **97,73 %** | ✔ |
+| Cobertura de líneas | ejecutadas ÷ ejecutables × 100 | PCOV + `scripts/umbral-cobertura.php` (CI #19) | ≥ 70 % (meta 80 %) | 1.221 ÷ 1.235 = **98,87 %** | ✔ |
 | Tasa de ejecución | ejecutados ÷ planificados × 100 | `phpunit-testdox.txt`, Cypress | ≥ 90 % | 61 ÷ 62 = **98,4 %** (CP-40 concurrencia real en MySQL queda manual, riesgo aceptado) | ✔ |
-| Tasa de aprobación | aprobados ÷ ejecutados × 100 | PHPUnit (226/226) y Cypress (3/3) | 100 % Alta, ≥ 95 % global | **100 %** | ✔ |
+| Tasa de aprobación | aprobados ÷ ejecutados × 100 | PHPUnit (227/227) y Cypress (3/3) | 100 % Alta, ≥ 95 % global | **100 %** | ✔ |
 | Defectos abiertos por severidad | conteo | [registro-defectos.md](registro-defectos.md) | 0 críticos / 0 altos | **0 / 0** (todos cerrados) | ✔ |
 | Densidad de defectos | defectos de producto ÷ KLOC | registro + `wc -l` (app, routes, database, views = 9.969 líneas) | ≤ 1,0 def/KLOC | 9 (D-01..D-09) ÷ 9,97 = **0,90** | ✔ |
 | DRE | D_pre ÷ (D_pre + D_post) × 100 | registro | ≥ 85 % | 11 ÷ (11 + 0) = **100 %** (sin datos de producción aún) | ✔ |
 | Complejidad ciclomática | máx. CCN por función | Lizard | ≤ 10 | máx. **7** (`Cocina::avanzar`); promedio 1,5 | ✔ |
 | Errores de análisis estático | nuevos frente a la línea base | PHPStan nivel 5 | 0 | **0** | ✔ |
-| Estabilidad del CI | ejecuciones verdes consecutivas | GitHub Actions | ≥ 3 | #15, #16 y siguientes en verde | ✔ |
+| Estabilidad del CI | ejecuciones verdes consecutivas | GitHub Actions | ≥ 3 | 5 seguidas (#15 a #19) | ✔ |
 | Tasa de inestabilidad | pruebas flaky ÷ total | 60 repeticiones + 6 órdenes aleatorios | 0 % | 1 detectada (D-10) y corregida → **0 %** | ✔ |
 
 **Decisión**: se cumplen CS-1 a CS-5; se da por concluida la fase de pruebas para la versión

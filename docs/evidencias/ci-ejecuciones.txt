@@ -17,3 +17,5 @@ Ejecuciones del workflow CI (.github/workflows/ci.yml) - API de GitHub Actions, 
 15   37bddb3  develop  success    156 s     2026-12-02 20:07  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46959740485
 16   9d66b9f  develop  success    147 s     2026-12-02 20:10  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46960309633
 17   ed52781  develop  success    147 s     2026-12-02 20:15  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46961278846
+18   acca1b6  develop  success    145 s     2026-12-02 20:25  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963201800
+19   4214bef  develop  success    115 s     2026-12-02 20:30  https://github.com/emmeguti005-max/hotel-fesc/actions/runs/46963997478

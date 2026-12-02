@@ -1,7 +1,7 @@
 # Matriz de trazabilidad RF → riesgo → casos de prueba → resultado (ítem C7)
 
 Fuente de los RF y riesgos: Plan de Pruebas PP-HFESC-001. Resultado: ejecución local del
-02/12/2026 (`docs/evidencias/phpunit-testdox.txt`, 226 pruebas OK) y CI en GitHub Actions
+02/12/2026 (`docs/evidencias/phpunit-testdox.txt`, 227 pruebas OK) y CI en GitHub Actions
 (PHPUnit + Cypress 3/3). Todas las clases están en `tests/Feature`, `tests/Unit` o `cypress/e2e`.
 
 | RF | Requisito | Riesgo (P×I) | Casos (CP) | Clases de prueba (n.º de pruebas) | Resultado |
@@ -11,7 +11,7 @@ Fuente de los RF y riesgos: Plan de Pruebas PP-HFESC-001. Resultado: ejecución 
 | RF-03 | Reservas y huéspedes (choque de fechas y cupo) | R-02 (15, Alta) | CP-01..CP-03, CP-07, CP-32, CP-33, CP-40, CP-56, CP-61 | ReservaFlujoTest (7), ReservaLimitesTest (9), ReservasPanelTest (9), ZonaHorariaTest (2) | 27/27 ✔ |
 | RF-04 | Check-in | R-08 (8, Media) | CP-04 | ReservaFlujoTest, ReservasPanelTest (check-in inmediato), ClausulasDeGuardaTest (guardas de checkIn) | ✔ |
 | RF-05 | Check-out con factura automática (+ CE-01 descuento) | R-01 (15, Alta) | CP-05, CP-06, CP-14, CP-15, CP-31, CP-35, CP-36, CP-57, CP-59, CP-60 | FacturadorTotalesTest (5), RecepcionCheckOutUnitTest (2), CargoHabitacionTest (2), IntegracionAscendenteTest (4), CaminosBaseTest (checkOut P1..P3), TarifaDescuentoTest (13), Cypress `reserva.cy.js` | ✔ |
-| RF-06 | Anulación de facturas y factura pública | R-05 (12, Media) | CP-08..CP-10, CP-44 | FacturaTest (3), ReservasPanelTest (filtros y factura pública) | ✔ |
+| RF-06 | Anulación de facturas y factura pública | R-05 (12, Media) | CP-08..CP-10, CP-44 | FacturaTest (4), ReservasPanelTest (filtros y factura pública) | ✔ |
 | RF-07 | Tareas de aseo | R-07 (9, Media) | CP-38, CP-42, CP-54 | AseoFlujoTest (2), AseoPanelTest (8), ClausulasDeGuardaTest (2) | 12/12 ✔ |
 | RF-08 | Menú, pedidos y cargo a la habitación | R-04 (12, Media) | CP-34, CP-36, CP-41, CP-45, CP-48, CP-52, CP-58 | PedidoTransicionesTest (7), MenuRestauranteTest (6), PedidosRestauranteTest (8), CocinaDoblesTest (4), ClausulasDeGuardaTest (4), Cypress `restaurante.cy.js` | ✔ |
 | RF-09 | Portal del huésped por QR | R-06 (10, Media) | CP-27..CP-30, CP-37, CP-53 | PortalTokenTest (5), PortalHuespedTest (8), SolicitudPublicaTest (4) | 17/17 ✔ |

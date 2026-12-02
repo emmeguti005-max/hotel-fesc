@@ -19,13 +19,13 @@ Estado: **C** cumple · **P** parcial · **N** no cumple. Repositorio:
 
 | Ítem | Estado | Evidencia |
 |------|--------|-----------|
-| C1 xUnit, ≥ 15 unitarias AAA | C | [`phpunit.xml`](../../phpunit.xml), [`tests/Unit`](../../tests/Unit) (42 pruebas), [`phpunit-testdox.txt`](../evidencias/phpunit-testdox.txt): 226 pruebas OK |
+| C1 xUnit, ≥ 15 unitarias AAA | C | [`phpunit.xml`](../../phpunit.xml), [`tests/Unit`](../../tests/Unit) (42 pruebas), [`phpunit-testdox.txt`](../evidencias/phpunit-testdox.txt): 227 pruebas OK |
 | C2 Caja negra | C | [caja-negra.md](caja-negra.md) + `TarifaDescuentoTest`, `ReservaLimitesTest` |
 | C3 Caja blanca | C | [caja-blanca.md](caja-blanca.md), [`docs/diagramas/grafo-*.png`](../diagramas), `CaminosBaseTest` |
 | C4 Integración | C | [integracion-y-dobles.md](integracion-y-dobles.md), `IntegracionAscendenteTest` (bottom-up) |
 | C4 Dobles de prueba | C | [integracion-y-dobles.md](integracion-y-dobles.md): mock, stub, spy y fake |
 | C5 Sistema / aceptación | C | [escenarios-aceptacion.md](escenarios-aceptacion.md), [`cypress/e2e`](../../cypress/e2e) |
-| C6 Cobertura ≥ 70 % (meta 80 %) | C | 97,73 % — [`cobertura-por-archivo-ci17.txt`](../evidencias/cobertura-por-archivo-ci17.txt), análisis en el informe técnico |
+| C6 Cobertura ≥ 70 % (meta 80 %) | C | 98,87 % — [cobertura.md](cobertura.md) (análisis de las 14 líneas sin cubrir), [`cobertura-final-ci19.txt`](../evidencias/cobertura-final-ci19.txt) |
 | C7 Regresión y trazabilidad | C | [matriz-trazabilidad.md](matriz-trazabilidad.md), [registro-defectos.md](registro-defectos.md) (bitácora de reejecución) |
 
 ## Proceso de pruebas e integración continua

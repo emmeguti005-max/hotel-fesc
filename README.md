@@ -21,14 +21,14 @@ Los seeders crean 14 usuarios de demostración (5 roles, correos `@hotel.local` 
 
 | Comando | Qué hace |
 |---|---|
-| `php artisan test` | PHPUnit: 226 pruebas (unitarias e integración, SQLite en memoria) |
+| `php artisan test` | PHPUnit: 227 pruebas (unitarias e integración, SQLite en memoria) |
 | `npm run suite` | PHPUnit + Cypress (3 escenarios E2E) con un solo comando, en una base SQLite propia |
 | `composer estilo` | Pint `--test` (PSR-12, preset laravel) |
 | `composer analisis` | PHPStan / Larastan nivel 5 |
 | `composer complejidad` | Lizard: ninguna función con complejidad ciclomática > 10 |
 | `composer calidad` | Las tres anteriores |
 
-Cobertura de líneas en el CI: **97,73 %** (umbral 70 %, meta 80 %). Reglas de ramas y commits en
+Cobertura de líneas en el CI: **98,87 %** (umbral 70 %, meta 80 %). Reglas de ramas y commits en
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Documentación de calidad en [`docs/calidad/`](docs/calidad/README.md): plan de pruebas v2.0,
